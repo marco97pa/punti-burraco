@@ -140,6 +140,10 @@
     <string name="shared_match_notif">Per motivi di privacy, una notifica viene mostrata quando la partita è condivisa con i giocatori nelle vicinanze</string>
     <string name="nearby_error">Impossibile condividere questa partita</string>
     <string name="nearby_error_d">C\'è stato un problema nel tentativo di rendere questo dispositivo visibile ad altri.\nControlla che non stavi già condividendo un\'altra partita e riprova.\nAccertati di aver consentito l\'uso della Posizione e del Bluetooth per questa app.\nSe il problema persiste, riavvia l\'app o il dispositivo.</string>
+    <string name="nearby_radio_off_title">Wi-Fi o Bluetooth disattivati</string>
+    <string name="nearby_radio_off_msg">Le partite con dispositivi vicini richiedono Wi-Fi e Bluetooth attivi. Attivali e riprova.</string>
+    <string name="nearby_no_bluetooth_hw">Questo dispositivo non può ospitare né partecipare a partite con dispositivi vicini perché il Bluetooth non è disponibile (succede sugli emulatori). Usa due dispositivi fisici.</string>
+    <string name="open_settings">Apri impostazioni</string>
     <string name="connected_to">Connesso a %1s</string>
     <string name="disconnected">Disconnesso</string>
     <string name="denied_perm_location">Impossibile trovare dispositivi vicini: hai negato il permesso ai servizi di posizione</string>

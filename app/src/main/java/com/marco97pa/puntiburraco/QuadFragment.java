@@ -1,5 +1,6 @@
 package com.marco97pa.puntiburraco;
 
+import java.util.ArrayList;
 import android.Manifest;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -87,7 +88,7 @@ import static android.content.Context.ACTIVITY_SERVICE;
  * @author Marco Fantauzzo
  */
 
-public class QuadFragment extends Fragment {
+public class QuadFragment extends Fragment implements BottomSheetFragment.HandHistoryListener {
     public static final String TAG = "4PlayersFragment";
     FLog log;
 
@@ -504,7 +505,7 @@ public class QuadFragment extends Fragment {
                                         LOCATION_PERMISSION_NEARBY);
                             }
                             else{
-                                //On Android 12 ask for Bluetooth & Location permission
+                                //On Android 12 ask for Bluetooth & Location permission (WiFi scan still needs location up to API 32)
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                     requestPermissions(
                                             new String[]{Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION},
@@ -854,9 +855,8 @@ public class QuadFragment extends Fragment {
             punti2.setText(Integer.toString(tot2));
             //genera il dpp
             SharedPreferences sharedPref = getActivity().getPreferences(Context.MODE_PRIVATE);
-            String html=sharedPref.getString("dpp4", "");
             SharedPreferences.Editor editor = sharedPref.edit();
-            editor.putString("dpp4",html+"<tr><td>"+tot1+"</td><td>"+tot2+"</td></tr>");
+            editor.putString("dpp4", HandHistory.append(sharedPref.getString("dpp4", ""), tot1, tot2));
             editor.apply();
             //reset (no tot)
             BP1.setText("");
@@ -1214,7 +1214,7 @@ public class QuadFragment extends Fragment {
     public void showDettPuntParz() {
         SharedPreferences sharedPref =  getActivity().getPreferences(Context.MODE_PRIVATE);
             String html=sharedPref.getString("dpp4", "");
-            if(html == ""){
+            if(HandHistory.parse(html).isEmpty()){
                 Snackbar.make(getView(), getString(R.string.errore_dpp), Snackbar.LENGTH_SHORT).show();
             }
             else {
@@ -1222,7 +1222,11 @@ public class QuadFragment extends Fragment {
                 BottomSheetFragment bottomSheetFragment = new BottomSheetFragment();
                 // Supply data from Hand Details as an argument.
                 Bundle args = new Bundle();
-                args.putString("data", colors + generateHandsDetail());
+                args.putString("history", html);
+                ArrayList<String> players = new ArrayList<>();
+                players.add(textNome1.getText().toString());
+                players.add(textNome2.getText().toString());
+                args.putStringArrayList("players", players);
                 bottomSheetFragment.setArguments(args);
                 bottomSheetFragment.show(getChildFragmentManager() ,bottomSheetFragment.getTag());
             }
@@ -1238,10 +1242,28 @@ public class QuadFragment extends Fragment {
 
     public String generateHandsDetail(){
         SharedPreferences sharedPref =  getActivity().getPreferences(Context.MODE_PRIVATE);
-        String html_inner = sharedPref.getString("dpp4", "");
-        String header = "<table><tr><th>" + textNome1.getText().toString() + "</th><th>" + textNome2.getText().toString() + "</th></tr>";
-        String data = header + html_inner + "</table></body></html>";
-        return data;
+        ArrayList<String> players = new ArrayList<>();
+        players.add(textNome1.getText().toString());
+        players.add(textNome2.getText().toString());
+        return HandHistory.asHtml(players, sharedPref.getString("dpp4", ""));
+    }
+
+    @Override
+    public void deleteLastHand() {
+        SharedPreferences sharedPref = getActivity().getPreferences(Context.MODE_PRIVATE);
+        String updatedHistory = HandHistory.withoutLast(sharedPref.getString("dpp4", ""));
+        java.util.List<HandHistory.Entry> entries = HandHistory.parse(updatedHistory);
+        if (entries.isEmpty()) {
+            tot1 = PDefault; tot2 = PDefault;
+        } else {
+            java.util.List<Integer> totals = entries.get(entries.size() - 1).getTotals();
+            tot1 = totals.get(0); tot2 = totals.get(1);
+        }
+        win = false;
+        punti1.setText(Integer.toString(tot1));
+        punti2.setText(Integer.toString(tot2));
+        sharedPref.edit().putString("dpp4", updatedHistory).apply();
+        onSave();
     }
 
     /**

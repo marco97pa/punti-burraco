@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="hand_number">Hand %1$d</string>
+    <string name="delete_last_hand">Delete last hand</string>
+    <string name="delete_last_hand_message">The latest hand will be removed and the score restored to the previous totals.</string>
 
     <string name="app_name">Points Buraco</string>
 
@@ -150,6 +153,10 @@
     <string name="host_or_join">Anyone can join a match of another player but only a PRO user can host a match</string>
     <string name="how_to_upgrade">To host a match and other cool features, you can upgrade to the PRO version using the button below</string>
     <string name="set_permissions">Set app permissions</string>
+    <string name="nearby_radio_off_title">Wi-Fi or Bluetooth are off</string>
+    <string name="nearby_radio_off_msg">Nearby matches require Wi-Fi and Bluetooth to be turned on. Enable them and try again.</string>
+    <string name="nearby_no_bluetooth_hw">This device can\'t host or join nearby matches because Bluetooth is not available (this happens on emulators). Use two physical devices instead.</string>
+    <string name="open_settings">Open settings</string>
 
     <!-- In App Billing Strings -->
     <string name="upgrade">Upgrade</string>

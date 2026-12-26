@@ -22,10 +22,23 @@
         android:textAppearance="@style/TextAppearance.AppCompat.Headline"
         android:textColor="@color/dialogText" />
 
-    <WebView
-        android:id="@+id/web"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/hand_history_list"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginBottom="12dp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/delete_last_hand"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:text="@string/delete_last_hand" />
 
 </LinearLayout>

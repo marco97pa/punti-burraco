@@ -23,6 +23,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.marco97pa.puntiburraco.utils.FLog;
+import com.marco97pa.puntiburraco.ui.EdgeToEdgeUi;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -68,7 +69,9 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdgeUi.enable(this);
         setContentView(R.layout.activity_upgrade);
+        EdgeToEdgeUi.applyInsets(findViewById(R.id.upgrade_root));
 
         log = new FLog(LOG_TAG);
 

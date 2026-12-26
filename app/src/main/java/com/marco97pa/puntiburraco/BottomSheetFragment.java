@@ -1,31 +1,35 @@
 package com.marco97pa.puntiburraco;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
-
-import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.button.MaterialButton;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class BottomSheetFragment extends BottomSheetDialogFragment {
 
-    private WebView webview;
-    private TextView title;
-    private LinearLayout dialog;
+    public interface HandHistoryListener {
+        void deleteLastHand();
+    }
+
+    private List<HandHistory.Entry> entries;
+    private HandHistoryAdapter adapter;
+    private MaterialButton deleteLastHand;
 
     public BottomSheetFragment() {
         // Required empty public constructor
@@ -42,16 +46,36 @@ public class BottomSheetFragment extends BottomSheetDialogFragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_bottom_sheet_dialog, container, false);
 
-        //Retrieve data
         Bundle args = getArguments();
-        String data = args.getString("data", "");
+        String history = args == null ? "" : args.getString("history", "");
+        ArrayList<String> players = args == null ? new ArrayList<>()
+                : args.getStringArrayList("players");
+        if (players == null) players = new ArrayList<>();
+        entries = new ArrayList<>(HandHistory.parse(history));
 
-        //Set webview
-        webview = (WebView) view.findViewById(R.id.web);
-        WebSettings settings = webview.getSettings();
-        settings.setTextZoom(120);
-        webview.loadDataWithBaseURL(null, data, "text/html; charset=UTF-8", null,null);
+        RecyclerView list = view.findViewById(R.id.hand_history_list);
+        list.setLayoutManager(new LinearLayoutManager(requireContext()));
+        adapter = new HandHistoryAdapter(entries, players);
+        list.setAdapter(adapter);
+
+        deleteLastHand = view.findViewById(R.id.delete_last_hand);
+        deleteLastHand.setEnabled(!entries.isEmpty());
+        deleteLastHand.setOnClickListener(v -> confirmDeleteLastHand());
         return view;
+    }
+
+    private void confirmDeleteLastHand() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.delete_last_hand)
+                .setMessage(R.string.delete_last_hand_message)
+                .setNegativeButton(R.string.ko, null)
+                .setPositiveButton(R.string.dialog_delete, (dialog, which) -> {
+                    if (getParentFragment() instanceof HandHistoryListener) {
+                        ((HandHistoryListener) getParentFragment()).deleteLastHand();
+                    }
+                    dismiss();
+                })
+                .show();
     }
 
     /*
@@ -65,13 +89,13 @@ public class BottomSheetFragment extends BottomSheetDialogFragment {
             @Override
             public void onGlobalLayout() {
                 BottomSheetDialog dialog = (BottomSheetDialog) getDialog();
+                if (dialog == null) return;
                 FrameLayout bottomSheet = (FrameLayout) dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+                if (bottomSheet == null) return;
                 BottomSheetBehavior behavior = BottomSheetBehavior.from(bottomSheet);
                 behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
                 behavior.setPeekHeight(0);
             }
         });
     }
-
-
-    }
+}

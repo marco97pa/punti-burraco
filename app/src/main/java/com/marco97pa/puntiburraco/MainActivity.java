@@ -8,7 +8,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.annotation.SuppressLint;
 import android.app.NotificationChannel;
@@ -91,6 +91,7 @@ import com.google.android.ump.FormError;
 import com.google.android.ump.UserMessagingPlatform;
 import com.marco97pa.puntiburraco.utils.FLog;
 import com.marco97pa.puntiburraco.utils.UserActivityReceiver;
+import com.marco97pa.puntiburraco.ui.EdgeToEdgeUi;
 
 
 /**
@@ -143,6 +144,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     private Handler handler;
     private Runnable dimRunnable;
     private UserActivityReceiver userActivityReceiver;
+    private GameModeViewModel gameModeViewModel;
 
     //CREATING ACTIVITY AND FAB BUTTON
     @Override
@@ -151,10 +153,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         log = new FLog(TAG);
         
         setAppTheme();
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-
-
         isDrawerFixed = getResources().getBoolean(R.bool.isTablet);
 
         // Handle the splash screen transition.
@@ -164,14 +162,27 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
          * Creating activity and setting its contents, the toolbar, the fab and the first Fragment
          */
         super.onCreate(savedInstanceState);
+        EdgeToEdgeUi.enable(this);
         setContentView(R.layout.activity_main);
+        EdgeToEdgeUi.applyInsets(findViewById(R.id.main_content));
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        //Setting first Fragment to display as DoubleFragment (aka 2 players mode)
-        Fragment fragment = new DoubleFragment();
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        fragmentManager.beginTransaction().replace(R.id.content_frame, fragment, "2").commit();
+        gameModeViewModel = new ViewModelProvider(this,
+                new GameModeViewModel.Factory(new GameModeRepository(this)))
+                .get(GameModeViewModel.class);
+
+        // FragmentManager restores the existing fragment and its view state after a
+        // configuration change. Replacing it here used to discard that state.
+        if (savedInstanceState == null) {
+            int requestedMode = getIntent().getIntExtra("mode", gameModeViewModel.getMode());
+            showGameMode(requestedMode);
+        } else {
+            Fragment restoredFragment = getSupportFragmentManager().findFragmentById(R.id.content_frame);
+            if (restoredFragment != null) {
+                gameModeViewModel.setMode(modeForTag(restoredFragment.getTag()));
+            }
+        }
 
         //Set status bar color
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -305,23 +316,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         //Delete notification (if there is any)
         NotificationManager notifManager = (NotificationManager) getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
         notifManager.cancelAll();
-
-        //If the user opens the app by clicking on a notification, set the Fragment according to the last used mode
-        Intent intent = getIntent();
-        int mode = intent.getIntExtra("mode", 0);
-        if (mode == 2) {
-            fragment = new DoubleFragment();
-            fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment, "2").commit();
-        } else if (mode == 3) {
-            fragment = new TripleFragment();
-            fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment, "3").commit();
-        } else if (mode == 4) {
-            fragment = new QuadFragment();
-            fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment, "4").commit();
-        }
 
         //Keep the screen always on if the user has set it true
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
@@ -537,24 +531,17 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @Override
     public boolean onNavigationItemSelected(MenuItem item) {
         // Handle navigation view item clicks here.
-        Fragment fragment = null;
         int id = item.getItemId();
         //reset menu
         setMenuAlternative(false);
 
         if (id == R.id.nav_2_player) {
-            fragment = new DoubleFragment();
-            FragmentManager fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment,"2").commit();
+            showGameMode(GameModeViewModel.TWO_PLAYERS);
         } else if (id == R.id.nav_3_player) {
-            fragment = new TripleFragment();
-            FragmentManager fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment,"3").commit();
+            showGameMode(GameModeViewModel.THREE_PLAYERS);
 
         } else if (id == R.id.nav_4_player) {
-            fragment = new QuadFragment();
-            FragmentManager fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment, "4").commit();
+            showGameMode(GameModeViewModel.FOUR_PLAYERS);
 
 
         } else if (id == R.id.nav_setting) {
@@ -639,36 +626,48 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @Override
     protected void onSaveInstanceState(Bundle savedInstanceState) {
         Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.content_frame);
-        String tag = currentFragment.getTag();
+        String tag = currentFragment == null ? null : currentFragment.getTag();
         // Save custom values into the bundle
         savedInstanceState.putString("actual_mode", tag);
         // Always call the superclass so it can save the view hierarchy state
         super.onSaveInstanceState(savedInstanceState);
     }
 
-    @Override
-    protected void onRestoreInstanceState(Bundle savedInstanceState) {
-        // Always call the superclass so it can restore the view hierarchy
-        super.onRestoreInstanceState(savedInstanceState);
-        // Restore state members from saved instance
-        String tag = savedInstanceState.getString("actual_mode");
+    private void showGameMode(int mode) {
+        if (mode != GameModeViewModel.THREE_PLAYERS && mode != GameModeViewModel.FOUR_PLAYERS) {
+            mode = GameModeViewModel.TWO_PLAYERS;
+        }
+
+        Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.content_frame);
+        if (currentFragment != null && modeForTag(currentFragment.getTag()) == mode) {
+            gameModeViewModel.setMode(mode);
+            return;
+        }
+
         Fragment fragment;
-        FragmentManager fragmentManager;
-        if(tag == "2"){
-            fragment = new DoubleFragment();
-            fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment,"2").commit();
+        String tag;
+        switch (mode) {
+            case GameModeViewModel.THREE_PLAYERS:
+                fragment = new TripleFragment();
+                tag = "3";
+                break;
+            case GameModeViewModel.FOUR_PLAYERS:
+                fragment = new QuadFragment();
+                tag = "4";
+                break;
+            default:
+                fragment = new DoubleFragment();
+                tag = "2";
+                break;
         }
-        else if(tag == "3"){
-            fragment = new TripleFragment();
-            fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment,"3").commit();
-        }
-        else if(tag == "4"){
-            fragment = new QuadFragment();
-            fragmentManager = getSupportFragmentManager();
-            fragmentManager.beginTransaction().replace(R.id.content_frame, fragment,"4").commit();
-        }
+        gameModeViewModel.setMode(mode);
+        getSupportFragmentManager().beginTransaction().replace(R.id.content_frame, fragment, tag).commit();
+    }
+
+    private int modeForTag(String tag) {
+        if ("3".equals(tag)) return GameModeViewModel.THREE_PLAYERS;
+        if ("4".equals(tag)) return GameModeViewModel.FOUR_PLAYERS;
+        return GameModeViewModel.TWO_PLAYERS;
     }
 
     //Simple Method to return the Context of App
@@ -1036,8 +1035,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if(userActivityReceiver != null){
             userActivityReceiver.onReceive(this, null); // Simulate user activity
         }
-        super.dispatchTouchEvent(ev);
-        return false; //consume standard touch events
+        return super.dispatchTouchEvent(ev);
     }
 
     public void stopBrightnessService(){

@@ -44,6 +44,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.marco97pa.puntiburraco.ui.EdgeToEdgeUi;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -65,21 +66,11 @@ private FirebaseAnalytics mFirebaseAnalytics;
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1. Opt into true edge-to-edge
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-
-        // 2. Make status & nav bars transparent
-        getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.TRANSPARENT);
-
-        // 3. Toggle icon color: true=dark icons, false=light icons
-        WindowInsetsControllerCompat controller =
-                new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
-        controller.setAppearanceLightStatusBars(true);
-        controller.setAppearanceLightNavigationBars(false);
+        EdgeToEdgeUi.enable(this);
 
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT); //lock rotation to portrait
         setContentView(R.layout.activity_share_result);
+        EdgeToEdgeUi.applyInsets(findViewById(R.id.share_root));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
             Window w = getWindow(); // in Activity's onCreate() for instance

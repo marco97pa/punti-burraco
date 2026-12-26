@@ -27,6 +27,7 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.Toolbar;
+import com.marco97pa.puntiburraco.ui.EdgeToEdgeUi;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebView;
@@ -53,33 +54,11 @@ public class HistoryActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        EdgeToEdgeUi.enable(this);
         setContentView(R.layout.activity_history);
 
         View root = findViewById(R.id.history_root);
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
-            Insets systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-            // Apply padding to the root view to account for system bars
-            v.setPadding(systemBarInsets.left, systemBarInsets.top, systemBarInsets.right, systemBarInsets.bottom);
-
-            return WindowInsetsCompat.CONSUMED;
-        });
-
-        // Control Status Bar Icon Colors based on Theme
-        WindowInsetsControllerCompat windowInsetsController =
-                WindowCompat.getInsetsController(getWindow(), root);
-
-        // Check if the current theme is a dark theme
-        int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        boolean isNightMode = nightModeFlags == Configuration.UI_MODE_NIGHT_YES;
-
-        if (isNightMode) {
-            // Dark theme: Use light status bar icons
-            windowInsetsController.setAppearanceLightStatusBars(false);
-        } else {
-            // Light theme: Use dark status bar icons
-            windowInsetsController.setAppearanceLightStatusBars(true);
-        }
+        EdgeToEdgeUi.applyInsets(root);
 
         Toolbar toolbar = (Toolbar)findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
