@@ -24,16 +24,26 @@
             <!-- New Bluetooth permissions for apps targeting Android 12 and higher -->
                 <uses-permission android:minSdkVersion="31" android:name="android.permission.BLUETOOTH_ADVERTISE" />
                 <uses-permission android:minSdkVersion="31" android:name="android.permission.BLUETOOTH_CONNECT" />
-                <uses-permission android:minSdkVersion="31" android:name="android.permission.BLUETOOTH_SCAN" />
+                <!-- neverForLocation: l'app non deriva la posizione dalle scan BLE.
+                     Senza questo flag Nearby Connections esige ACCESS_FINE_LOCATION anche su API 31+. -->
+                <uses-permission android:minSdkVersion="31" android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
         <!-- WiFi -->
-            <!-- Request legacy WiFi permissions on older devices. -->
+            <!-- Richieste da Nearby Connections su tutte le versioni (permessi "normal", non correlati alla posizione:
+                 nessuna implicazione con la policy "Minimum Scope" sulla localizzazione). -->
                 <uses-permission  android:name="android.permission.ACCESS_WIFI_STATE" />
                 <uses-permission  android:name="android.permission.CHANGE_WIFI_STATE" />
             <!-- New WiFi permissions for apps targeting Android 13+ -->
-                <uses-permission android:minSdkVersion="32" android:name="android.permission.NEARBY_WIFI_DEVICES" />
+                <uses-permission android:minSdkVersion="33" android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" tools:targetApi="tiramisu" />
+            <!-- Android 17 (API 37): l'accesso alla rete LAN è bloccato di default per le app che
+                 targetizzano API 37+ (enforcement obbligatorio del permesso runtime ACCESS_LOCAL_NETWORK,
+                 gruppo NEARBY_DEVICES). Richiesto da Nearby Connections con targetSdk 37. -->
+            <uses-permission android:minSdkVersion="37" android:name="android.permission.ACCESS_LOCAL_NETWORK" tools:targetApi="37" />
         <!-- Location Permissions -->
-            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-            <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+            <!-- Richieste da Nearby Connections solo fino ad API 32 (WiFi scan su Android <= 12L).
+                 Da API 33+ i flag neverForLocation su BLUETOOTH_SCAN e NEARBY_WIFI_DEVICES
+                 eliminano ogni requisito di posizione (policy Google Play "Minimum Scope"). -->
+            <uses-permission android:maxSdkVersion="32" android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+            <uses-permission android:maxSdkVersion="32" android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
         android:allowBackup="true"

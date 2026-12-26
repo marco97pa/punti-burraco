@@ -22,6 +22,7 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.marco97pa.puntiburraco.utils.FLog;
+import com.marco97pa.puntiburraco.utils.NearbyRadios;
 
 import java.nio.charset.Charset;
 import java.util.ArrayList;
@@ -75,6 +76,15 @@ public class NearbyAdvertise {
         SERVICE_ID = context.getPackageName();
         connectedEndpoints =  new ArrayList<String>();
         log.d( "Nearby starting...");
+
+        //Da fine 2026 Nearby non abilita piu' automaticamente Wi-Fi/Bluetooth:
+        //senza radio accesi startAdvertising fallisce con INTERNAL_ERROR (codice 8).
+        int radios = NearbyRadios.check(context);
+        if (radios != NearbyRadios.RESULT_OK) {
+            log.e( "Radios not ready before advertising: status " + radios);
+            NearbyRadios.showRadioDialog(context, radios);
+            return;
+        }
 
         AdvertisingOptions advertisingOptions = new AdvertisingOptions.Builder().setStrategy(P2P_STAR).build();
         Nearby.getConnectionsClient(context)

@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId "com.marco97pa.puntiburraco"
-        minSdkVersion 23
-        targetSdkVersion 36
+        minSdkVersion 24
+        targetSdkVersion 37
         versionCode 5067
         versionName "13.6.1"
         vectorDrawables.useSupportLibrary = true
@@ -61,7 +61,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:25.4.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
     implementation 'com.google.android.play:review:2.0.2'
-    implementation 'com.google.android.gms:play-services-nearby:19.3.0'
+    implementation 'com.google.android.gms:play-services-nearby:19.5.1'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     implementation 'com.github.yalantis:ucrop:2.2.10'
     implementation 'com.heinrichreimersoftware:material-intro:2.0.0'

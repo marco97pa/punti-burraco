@@ -10,6 +10,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import com.marco97pa.puntiburraco.ui.EdgeToEdgeUi;
 import android.content.res.Configuration;
 
 import android.Manifest;
@@ -51,6 +52,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.marco97pa.puntiburraco.utils.FLog;
+import com.marco97pa.puntiburraco.utils.NearbyRadios;
 import com.marco97pa.puntiburraco.utils.UserActivityReceiver;
 
 import java.nio.charset.Charset;
@@ -64,6 +66,8 @@ public class NearbyDiscoverActivity extends AppCompatActivity {
     private final static int LOCATION_PERMISSION_NEARBY = 40;
     private final static int BLUETOOTH_PERMISSION = 41;
     private final static int WIFI_PERMISSION = 42;
+    //True se la discovery e' in attesa che l'utente riattivi i radio dalle impostazioni
+    private boolean retryDiscoveryOnResume = false;
     public String endPointName;
     public String endPointID;
 
@@ -80,6 +84,7 @@ public class NearbyDiscoverActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdgeUi.enable(this);
         setContentView(R.layout.activity_nearby_discover);
         
         log = new FLog(TAG);
@@ -90,29 +95,7 @@ public class NearbyDiscoverActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayShowHomeEnabled(true);
 
         View root = findViewById(R.id.myCoordinatorLayout);
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
-            Insets systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-            // Apply padding to the root view to account for system bars
-            v.setPadding(systemBarInsets.left, systemBarInsets.top, systemBarInsets.right, systemBarInsets.bottom);
-
-            return WindowInsetsCompat.CONSUMED;
-        });
-
-        // Control Status Bar Icon Colors based on Theme
-        WindowInsetsControllerCompat windowInsetsController =
-                WindowCompat.getInsetsController(getWindow(), root);
-
-        // Check if the current theme is a dark theme
-        int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        boolean isNightMode = nightModeFlags == Configuration.UI_MODE_NIGHT_YES;
-
-        if (isNightMode) {
-            // Dark theme: Use light status bar icons
-            windowInsetsController.setAppearanceLightStatusBars(false);
-        } else {
-            // Light theme: Use dark status bar icons
-            windowInsetsController.setAppearanceLightStatusBars(true);
-        }
+        EdgeToEdgeUi.applyInsets(root);
 
             // To keep the screen on
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -179,17 +162,25 @@ public class NearbyDiscoverActivity extends AppCompatActivity {
                     new String[]{Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION},
                     LOCATION_PERMISSION_NEARBY);
         }
-        //On Android 12 ask for Bluetooth permission
+        //On Android 12 ask for Bluetooth & Location permission (WiFi scan still needs location up to API 32)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             requestPermissions(
                     new String[]{Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION},
                     BLUETOOTH_PERMISSION);
         }
-        //On Android 13 ask for WiFi permission
+        //On Android 13+ no location needed: BLUETOOTH_SCAN and NEARBY_WIFI_DEVICES are declared with neverForLocation
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            requestPermissions(
-                    new String[]{Manifest.permission.NEARBY_WIFI_DEVICES, Manifest.permission.ACCESS_WIFI_STATE, Manifest.permission.CHANGE_WIFI_STATE, Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION},
-                    WIFI_PERMISSION);
+            String[] perms = new String[]{Manifest.permission.NEARBY_WIFI_DEVICES, Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN};
+            // Android 17 (API 37): LAN access is blocked by default for apps targeting 37+,
+            // so ACCESS_LOCAL_NETWORK must be declared and requested at runtime (Nearby Connections
+            // otherwise fails with ApiException 8: INTERNAL_ERROR on startDiscovery).
+            if (Build.VERSION.SDK_INT >= 37) {
+                String[] permsWithLocalNetwork = new String[perms.length + 1];
+                System.arraycopy(perms, 0, permsWithLocalNetwork, 0, perms.length);
+                permsWithLocalNetwork[perms.length] = "android.permission.ACCESS_LOCAL_NETWORK";
+                perms = permsWithLocalNetwork;
+            }
+            requestPermissions(perms, WIFI_PERMISSION);
         }
     }
 
@@ -221,6 +212,29 @@ public class NearbyDiscoverActivity extends AppCompatActivity {
 
 
     private void startDiscovery() {
+        //Da fine 2026 Nearby non abilita piu' automaticamente Wi-Fi/Bluetooth:
+        //verifichiamo che i radio siano accesi prima di avviare la discovery,
+        //altrimenti startDiscovery fallisce con INTERNAL_ERROR (codice 8).
+        int radios = NearbyRadios.check(context);
+        if (radios == NearbyRadios.RESULT_OK) {
+            startDiscoveryInternal();
+        } else {
+            retryDiscoveryOnResume = true;
+            NearbyRadios.showRadioDialog(context, radios);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //Riprova la discovery quando l'utente torna dall'attivazione dei radio
+        if (retryDiscoveryOnResume && NearbyRadios.check(context) == NearbyRadios.RESULT_OK) {
+            retryDiscoveryOnResume = false;
+            startDiscoveryInternal();
+        }
+    }
+
+    private void startDiscoveryInternal() {
         log.d( "Nearby starting...");
         log.d( "Closing any still active connection...");
         Nearby.getConnectionsClient(context).stopDiscovery();
@@ -241,7 +255,7 @@ public class NearbyDiscoverActivity extends AppCompatActivity {
                             @Override
                             public void onFailure(@NonNull Exception e) {
                                 // We're unable to start discovering.
-                                log.e( "We're unable to start discovering.");
+                                log.e( "We're unable to start discovering: " + e);
                                 MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context, R.style.AppTheme_Dialog);
                                 builder .setTitle(context.getString(R.string.nearby_error))
                                         .setMessage(context.getString(R.string.nearby_error_d))
