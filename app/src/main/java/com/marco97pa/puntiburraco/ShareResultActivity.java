@@ -9,6 +9,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ContentResolver;
@@ -18,7 +20,12 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -35,8 +42,8 @@ import android.view.VelocityTracker;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -69,6 +76,8 @@ private FirebaseAnalytics mFirebaseAnalytics;
             R.drawable.gradient_4, R.drawable.gradient_5, R.drawable.gradient_6 };
     private float swipeStartX;
     private VelocityTracker velocityTracker;
+    private ValueAnimator offsetAnimator;
+    private GradientStripDrawable gradientStrip;
 
     @SuppressLint("SourceLockedOrientationActivity")
     @Override
@@ -150,13 +159,17 @@ private FirebaseAnalytics mFirebaseAnalytics;
 
         //Set background based on user selection
 
+        //Background is a "strip" of gradients that scrolls horizontally,
+        //so swipes can show two gradients side by side.
+        gradientStrip = new GradientStripDrawable(this);
+        root.setBackground(gradientStrip);
         selection = 0;
         changeBackground();
-        /* Drag/swipe on rootView scrolls through the backgrounds the same way
-         * Instagram stories filters do: the card follows the finger while
-         * dragging and, on release, slides to the next/previous gradient (or
-         * snaps back). Background changes only when the BottomSheet is closed;
-         * touching while it is open just dismisses it.
+        /* Drag/swipe on rootView scrolls the background like a strip of
+         * wallpaper: the gradient edge follows the finger 1:1 while dragging
+         * and, on release, keeps sliding linearly to the next/previous
+         * gradient (or slides back). Background changes only when the
+         * BottomSheet is closed; touching while it is open just dismisses it.
          */
         root.setOnTouchListener(new View.OnTouchListener() {
             @Override
@@ -173,20 +186,26 @@ private FirebaseAnalytics mFirebaseAnalytics;
                             //if is open, hide BottomSheet and show Fab button, but don't change background
                             fab_show();
                             bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
-                            v.animate().cancel();
-                            v.setTranslationX(0f);
+                            cancelBackgroundAnimation();
+                            gradientStrip.setOffset(0f);
+                            root.invalidate();
                         }
                         return true;
                     case MotionEvent.ACTION_MOVE:
                         if (bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_HIDDEN) {
-                            //The whole card pans with the finger (damped).
-                            v.setTranslationX((event.getRawX() - swipeStartX) * 0.6f);
+                            //The background scrolls 1:1 with the finger: its edge
+                            //follows the swipe exactly, no damping, no card movement.
+                            cancelBackgroundAnimation();
+                            float offset = event.getRawX() - swipeStartX;
+                            float width = v.getWidth();
+                            gradientStrip.setOffset(Math.max(-width, Math.min(width, offset)));
+                            root.invalidate();
                         }
                         return true;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
                         velocityTracker.computeCurrentVelocity(1000);
-                        settleBackgroundSwipe(v, event.getRawX() - swipeStartX, velocityTracker.getXVelocity());
+                        settleBackgroundSwipe(velocityTracker.getXVelocity());
                         return true;
                     default:
                         return false;
@@ -274,46 +293,157 @@ private FirebaseAnalytics mFirebaseAnalytics;
     }
 
     public void changeBackground(){
-        root.setBackgroundResource(BACKGROUND_DRAWABLES[selection]);
+        gradientStrip.setCurrent(selection);
+        gradientStrip.setOffset(0f);
+        root.invalidate();
+    }
+
+    private void cancelBackgroundAnimation() {
+        if (offsetAnimator != null && offsetAnimator.isRunning()) {
+            offsetAnimator.cancel();
+        }
     }
 
     /**
-     * Instagram-stories-like settle animation: when the drag was long or fast
-     * enough, the card slides out in the swipe direction and the next/previous
-     * gradient slides back in; otherwise it snaps back to its resting place.
+     * Linear settle of the gradient strip after the finger is released: the
+     * strip keeps sliding in the swipe direction (same speed as the finger)
+     * until the next/previous gradient fully covers the screen, or it slides
+     * back to the resting gradient if the swipe was too short/slow.
      */
-    private void settleBackgroundSwipe(final View v, float dx, float velocityX) {
-        final float width = v.getWidth();
+    private void settleBackgroundSwipe(float velocityX) {
+        final int width = root.getWidth();
+        if (width == 0) {
+            gradientStrip.setOffset(0f);
+            root.invalidate();
+            return;
+        }
+        final float offset = gradientStrip.getOffset();
         final float threshold = width / 4f;
         final float velocityThreshold = 400f;
         int direction = 0; // -1: swipe left -> next background; 1: swipe right -> previous
-        if (dx < -threshold || velocityX < -velocityThreshold) {
+        if (offset < -threshold || velocityX < -velocityThreshold) {
             direction = -1;
-        } else if (dx > threshold || velocityX > velocityThreshold) {
+        } else if (offset > threshold || velocityX > velocityThreshold) {
             direction = 1;
         }
 
-        v.animate().cancel();
+        cancelBackgroundAnimation();
         if (direction == 0) {
-            //Not enough to change background: snap back.
-            v.animate().translationX(0f).setDuration(200).setInterpolator(new DecelerateInterpolator()).start();
+            //Not enough to change background: slide back to the resting place.
+            offsetAnimator = ValueAnimator.ofFloat(offset, 0f);
+            offsetAnimator.setDuration(Math.max(150, (long) (200 * Math.abs(offset) / width)));
+            offsetAnimator.setInterpolator(new DecelerateInterpolator());
+            offsetAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
+                public void onAnimationUpdate(ValueAnimator animation) {
+                    gradientStrip.setOffset((Float) animation.getAnimatedValue());
+                    root.invalidate();
+                }
+            });
+            offsetAnimator.start();
             return;
         }
+
         final int dir = direction;
+        //Continue in the SAME direction as the finger (negative = strip moves left).
+        final float end = dir * width;
         final int target = (selection + (dir < 0 ? 1 : BACKGROUND_DRAWABLES.length - 1)) % BACKGROUND_DRAWABLES.length;
-        v.animate()
-                .translationX(-dir * width)
-                .setDuration(180)
-                .setInterpolator(new AccelerateInterpolator())
-                .withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        selection = target;
-                        changeBackground();
-                        v.setTranslationX(dir * width);
-                        v.animate().translationX(0f).setDuration(180).setInterpolator(new DecelerateInterpolator()).start();
-                    }
-                }).start();
+        offsetAnimator = ValueAnimator.ofFloat(offset, end);
+        //Constant-speed feel: only the remaining distance is animated.
+        offsetAnimator.setDuration(Math.max(120, (long) (240 * (width - Math.abs(offset)) / width)));
+        offsetAnimator.setInterpolator(new LinearInterpolator());
+        offsetAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator animation) {
+                gradientStrip.setOffset((Float) animation.getAnimatedValue());
+                root.invalidate();
+            }
+        });
+        offsetAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                //Swapping the current gradient and resetting the offset shows
+                //exactly the same frame the animation ended on: seamless.
+                selection = target;
+                gradientStrip.setCurrent(target);
+                gradientStrip.setOffset(0f);
+                root.invalidate();
+            }
+        });
+        offsetAnimator.start();
+    }
+
+    /**
+     * Drawable that renders the backgrounds as a horizontal strip of gradients
+     * (current + neighbours) shifted by a pixel offset, so the background edge
+     * can follow the finger during a swipe like a rolling wallpaper.
+     */
+    private class GradientStripDrawable extends Drawable {
+        private final Drawable[] strips = new Drawable[BACKGROUND_DRAWABLES.length];
+        private int current = 0;
+        private float offset = 0f;
+
+        GradientStripDrawable(Context ctx) {
+            for (int i = 0; i < strips.length; i++) {
+                strips[i] = ctx.getDrawable(BACKGROUND_DRAWABLES[i]);
+            }
+        }
+
+        void setCurrent(int index) {
+            current = ((index % strips.length) + strips.length) % strips.length;
+        }
+
+        void setOffset(float px) {
+            offset = px;
+        }
+
+        float getOffset() {
+            return offset;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            final int w = b.width();
+            final int h = b.height();
+            if (w == 0 || h == 0 || strips[current] == null) {
+                return;
+            }
+            final int ox = Math.round(offset);
+            final int prev = (current - 1 + strips.length) % strips.length;
+            final int next = (current + 1) % strips.length;
+            if (offset < 0) {
+                //Swipe left: the next gradient is entering from the right.
+                strips[current].setBounds(ox, 0, ox + w, h);
+                strips[next].setBounds(ox + w, 0, ox + 2 * w, h);
+                strips[current].draw(canvas);
+                strips[next].draw(canvas);
+            } else if (offset > 0) {
+                //Swipe right: the previous gradient is entering from the left.
+                strips[prev].setBounds(ox - w, 0, ox, h);
+                strips[current].setBounds(ox, 0, ox + w, h);
+                strips[prev].draw(canvas);
+                strips[current].draw(canvas);
+            } else {
+                strips[current].setBounds(0, 0, w, h);
+                strips[current].draw(canvas);
+            }
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            //Not needed: gradients are always drawn opaque.
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            //Not needed.
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.OPAQUE;
+        }
     }
 
     public void shareOnOtherApps(){

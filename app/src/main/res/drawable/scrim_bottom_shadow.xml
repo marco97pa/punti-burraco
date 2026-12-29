@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom scrim drawn over the Upgrade collapsing image (LIGHT theme):
+     transparent at the top, softly WHITE at the bottom so the collapsing
+     title (dark, = colorOnSurface) stays readable over the photo.
+     The dark variant for night mode lives in drawable-night/.
+     Used as the ImageView's foreground: layer-list items honour gravity
+     (API 23+), so the gradient is pinned to the bottom 96dp of the image. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="bottom"
+        android:height="96dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#00FFFFFF"
+                android:centerColor="#80FFFFFF"
+                android:endColor="#E6FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

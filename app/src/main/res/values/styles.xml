@@ -85,7 +85,34 @@
         <item name="navigationIconTint">?attr/colorOnSurface</item>
     </style>
 
-    <!-- Collapsing toolbar titles (Upgrade screen) -->
+    <!-- Upgrade screen: section headers and body paragraphs of the
+         segmented PRO description. -->
+    <style name="Widget.App.UpgradeHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Emphasized variant used for "Support Independent Development" -->
+    <style name="Widget.App.UpgradeHeader.Emphasis" parent="Widget.App.UpgradeHeader">
+        <item name="android:textAppearance">?attr/textAppearanceTitleLarge</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.App.UpgradeBody" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceBody1</item>
+    </style>
+
+    <!-- Collapsing toolbar EXPANDED title (Upgrade screen): follows the
+         scrim. The scrim is white in the day theme and dark at night, and
+         colorOnSurface flips the other way (#231A11 day / #F1DFD1 night),
+         so the title always contrasts with whatever is behind it. -->
     <style name="TextAppearance.App.CollapsingToolbar" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Segmented "what you get with PRO" description: text blocks and two
+     animated GIF previews (loaded with Glide in UpgradeActivity).
+     The container reserves a 20dp top margin so the first text is never
+     covered by the buy button floating over the app bar. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -11,34 +15,90 @@
     <LinearLayout
         android:id="@+id/details"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:paddingLeft="@dimen/text_margin"
+        android:paddingRight="@dimen/text_margin"
+        android:paddingTop="20dp"
+        android:paddingBottom="@dimen/text_margin"
         android:visibility="invisible">
 
+        <!-- Intro -->
         <TextView
-            android:id="@+id/description"
-            android:layout_width="wrap_content"
+            android:id="@+id/upgrade_intro"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/text_margin"
-            android:layout_marginTop="@dimen/text_margin_top"
-            android:layout_marginRight="@dimen/text_margin"
-            android:text="@string/loading"
-            android:textStyle="italic" />
+            android:text="@string/upgrade_intro"
+            android:textAppearance="?attr/textAppearanceBody1" />
+
+        <!-- Share Your Game: header + GIF + description -->
+        <TextView
+            style="@style/Widget.App.UpgradeHeader"
+            android:text="@string/upgrade_share_header" />
 
         <ImageView
-            android:id="@+id/imageView"
+            android:id="@+id/share_gif"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/text_margin"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"
             android:adjustViewBounds="true"
-            android:scaleType="fitXY"
-            app:srcCompat="@mipmap/pro_image" />
+            android:contentDescription="@string/upgrade_share_header"
+            android:maxHeight="240dp"
+            android:scaleType="fitCenter" />
 
         <TextView
-            android:id="@+id/full_description"
+            style="@style/Widget.App.UpgradeBody"
+            android:text="@string/upgrade_share_desc" />
+
+        <!-- Custom Scoring Points: header + GIF + description -->
+        <TextView
+            style="@style/Widget.App.UpgradeHeader"
+            android:text="@string/upgrade_scoring_header" />
+
+        <ImageView
+            android:id="@+id/scoring_gif"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/text_margin"
-            android:text="@string/full_description" />
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/upgrade_scoring_header"
+            android:maxHeight="240dp"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            style="@style/Widget.App.UpgradeBody"
+            android:text="@string/upgrade_scoring_desc" />
+
+        <!-- No Ads -->
+        <TextView
+            style="@style/Widget.App.UpgradeHeader"
+            android:text="@string/upgrade_noads_header" />
+
+        <TextView
+            style="@style/Widget.App.UpgradeBody"
+            android:text="@string/upgrade_noads_desc" />
+
+        <!-- Much More to Come -->
+        <TextView
+            style="@style/Widget.App.UpgradeHeader"
+            android:text="@string/upgrade_more_header" />
+
+        <TextView
+            style="@style/Widget.App.UpgradeBody"
+            android:text="@string/upgrade_more_desc" />
+
+        <!-- Support Independent Development (emphasized header) -->
+        <TextView
+            style="@style/Widget.App.UpgradeHeader.Emphasis"
+            android:text="@string/upgrade_support_header" />
+
+        <TextView
+            style="@style/Widget.App.UpgradeBody"
+            android:text="@string/upgrade_support_desc" />
+
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

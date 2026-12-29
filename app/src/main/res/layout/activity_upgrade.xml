@@ -16,9 +16,28 @@
             android:id="@+id/toolbar_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            app:collapsedTitleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
             app:contentScrim="?attr/colorSurface"
+            app:expandedTitleTextAppearance="@style/TextAppearance.App.CollapsingToolbar"
             app:layout_scrollFlags="scroll|exitUntilCollapsed"
             app:toolbarId="@+id/toolbar">
+
+            <!-- Pro banner image: lives inside the collapsing header so it
+                 scrolls away with a parallax effect when the text is being read.
+                 centerCrop fills the expanded header edge to edge.
+                 The scrim gradient is applied as the view's FOREGROUND: it is
+                 guaranteed to paint over the image and to move with it during
+                 the parallax scroll (a sibling View would end up hidden behind
+                 the pinned Toolbar). -->
+            <ImageView
+                android:id="@+id/upgrade_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/upgrade"
+                android:foreground="@drawable/scrim_bottom_shadow"
+                android:scaleType="centerCrop"
+                app:layout_collapseMode="parallax"
+                app:srcCompat="@mipmap/pro_image" />
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"

@@ -146,21 +146,17 @@
     <string name="host_or_join">Qualquer pessoa pode participar de uma partida de outro jogador, mas apenas um usuário PRO pode hospedar uma partida</string>
     <string name="how_to_upgrade">Para hospedar uma partida e outros recursos interessantes, você pode atualizar para a versão PRO usando o botão abaixo</string>
     <string name="upgrade">Troque para PRO</string>
-    <string name="full_description">
-    \nVocê é um bom jogador de buraco? Você deve atualizar para a <b>versão PRO</b> do Pontos Buraco para desfrutar de uma experiência sem anúncios e de alguns recursos interessantes.
-    \n\nA <b> versão PRO </b> inclui:
-    \n\n<big><b>Convide amigos para participar da sua partida</b></big>
-    \nJogue uma partida juntos e veja os resultados em diferentes dispositivos. Pare seus amigos de levar seu smartphone para ver a pontuação.
-    \nVocê pode compartilhar sua partida com qualquer pessoa dentro de um raio de 10 metros sem usar uma conexão com a Internet; portanto, não se preocupe com seu plano de dados!
-    \nSeus amigos não precisam ser um usuário PRO para participar de suas partidas
-    \n\n<big><b>Remova os anúncios</b></big>
-    \nDesfrute de uma experiência sem anúncios durante o jogo
-    \n\n<big><b>Acesso a todos os futuros recursos exclusivos do PRO</b></big>
-    \nEste aplicativo foi desenvolvido ativamente e estou trabalhando em novos recursos impressionantes. Você os receberá assim que estiverem disponíveis.
-    \n\n<big><b>Apoie o desenvolvimento</b></big>
-    \nExiste apenas uma pessoa por trás deste aplicativo: faço grandes esforços para trazer para você o melhor apontador de pontos do Buraco da Google Play Store
-    \nNo preço de um café, você me ajudará a trabalhar em novos recursos.
-    </string>
+    <string name="upgrade_intro">Bem-vindo ao <b>@string/app_name PRO</b>! Atualizar para a versão PRO é uma compra única que custa o preço de um café e desbloqueia tudo o que você vê abaixo. O melhor de tudo: você apoia diretamente o desenvolvimento deste app, feito com paixão por <b>um único desenvolvedor independente</b> — sem empresas, sem grandes equipes, apenas uma pessoa dedicada a oferecer a melhor experiência de placar de Buraco.</string>
+    <string name="upgrade_share_header">Compartilhe Sua Partida com Amigos por Perto</string>
+    <string name="upgrade_share_desc">Joguem juntos e vejam os resultados em dispositivos diferentes — chegado o fim de passar o celular de mão em mão! Compartilhe sua partida com amigos num raio de 10 metros, <b>mesmo sem conexão com a Internet</b>, para não gastar seus dados. Seus amigos <b>não precisam</b> da versão PRO para jogar com você: podem participar das suas partidas mesmo usando a versão gratuita.</string>
+    <string name="upgrade_scoring_header">Pontuação Personalizada</string>
+    <string name="upgrade_scoring_desc">Faça do jogo o seu: nas Configurações você pode editar todos os valores de pontuação (seqüências, fechamento, penalidades…) para adaptá-los às regras da sua mesa.</string>
+    <string name="upgrade_noads_header">Sem Anúncios</string>
+    <string name="upgrade_noads_desc">Aproveite um jogo limpo e sem distrações: com a versão PRO todos os anúncios são removidos para sempre — você nunca mais verá um único anúncio enquanto joga.</string>
+    <string name="upgrade_more_header">Muito Mais por Vir</string>
+    <string name="upgrade_more_desc">O app está em desenvolvimento ativo e novos incríveis recursos exclusivos PRO estão a caminho: você os receberá todos, de graça, assim que estiverem disponíveis.</string>
+    <string name="upgrade_support_header">Apoie o Desenvolvimento Independente</string>
+    <string name="upgrade_support_desc">Só existe uma pessoa por trás deste app. Ao atualizar, você não está apenas desbloqueando recursos: está mantendo vivo um projeto independente e ajudando-o a crescer. Obrigado pelo apoio!</string>
     <string name="error">Erro</string>
     <string name="error_network">Você não está conectado</string>
     <string name="loading">Carregando…</string>

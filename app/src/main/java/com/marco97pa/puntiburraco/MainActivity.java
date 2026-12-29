@@ -958,24 +958,15 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
     public void setAppTheme() {
         /* SETTING APP THEME
-         * Here I set the app theme according to the user choice
-         * This method MUST be called before the "setContentView(...)"
+         * The real application happens in PuntiBurracoApp.onCreate(), before
+         * any window or view exists, so the app is born in the correct
+         * day/night palette even on a cold start where the saved theme
+         * differs from the system one. Calling the same helper here keeps
+         * the behaviour identical if this activity is ever entered through
+         * a path that skipped the Application startup (defensive, no-op in
+         * the normal flow because the mode is already applied).
          */
-        String default_theme = "light";
-        if(android.os.Build.VERSION.SDK_INT > Build.VERSION_CODES.P){
-            default_theme = "system";
-        }
-        switch (sharedPreferences.getString("theme", default_theme)) {
-            case "light":
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-                break;
-            case "dark":
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-                break;
-            case "system":
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-                break;
-        }
+        PuntiBurracoApp.applySavedTheme(this);
     }
 
     @SuppressLint("MissingPermission") //Lint asks for a ACCESS_NETWORK_STATE PERMISSION that is already in the Manifest

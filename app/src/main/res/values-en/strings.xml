@@ -165,21 +165,17 @@
     <string name="loading">Loading…</string>
     <string name="action_restore">Restore purchases</string>
     <string name="action_redeem">Redeem a promo code</string>
-    <string name="full_description">
-    \nAre you a good buraco\'s player? You should upgrade to the <b>PRO version</b> of Points Buraco to enjoy an ad-free experience and some cool features.
-    \n\nThe <b>PRO version</b> includes:
-    \n\n<big><b>Invite friends to join your match</b></big>
-    \nPlay a match together and see the results on different devices. Stop your friends from taking you smartphone to see the score.
-    \nYou can share your match with anyone within a range of 10 metres without using an Internet connection, so don\'t worry about your data plan!
-    \nYour friends don\'t need to be a PRO user to join your matches
-    \n\n<big><b>Remove the ads</b></big>
-    \nEnjoy an ad-free experience during the game
-    \n\n<big><b>Access to all future PRO exclusive features</b></big>
-    \nThis app is actively developed and I am working on new awesome features. You will get them as soon as they are available.
-    \n\n<big><b>Support the development</b></big>
-    \nThere is only one person behind this app: I make huge efforts to bring to you the best Buraco scorekeeper of the Google Play Store
-    \nAt the price of a coffee you will help me working on new features.
-    </string>
+    <string name="upgrade_intro">Welcome to <b>@string/app_name PRO</b>! Upgrading to PRO is a one-time purchase that costs about the price of a coffee and unlocks everything below. Best of all: it directly supports this app, made with love by a <b>single, independent developer</b> — no company, no big team, just one person dedicated to bringing you the best Buraco scorekeeper experience.</string>
+    <string name="upgrade_share_header">Share Your Game with Nearby Friends</string>
+    <string name="upgrade_share_desc">Play together and see the results on different devices — no more passing your phone around the table! Share your match with friends within a range of 10 metres, <b>even without an Internet connection</b>, so your data plan stays safe. Your friends <b>don\'t need</b> the PRO version to play with you: they can join your matches with the free version.</string>
+    <string name="upgrade_scoring_header">Custom Scoring Points</string>
+    <string name="upgrade_scoring_desc">Make the game yours: in Settings you can edit every scoring value (runs, closing, penalties…) to match the house rules of your table.</string>
+    <string name="upgrade_noads_header">No Ads, Ever</string>
+    <string name="upgrade_noads_desc">Enjoy a clean, distraction-free game. With PRO all advertisements are permanently removed — you will never see a single ad while playing.</string>
+    <string name="upgrade_more_header">Much More to Come</string>
+    <string name="upgrade_more_desc">The app is actively developed and new awesome PRO-exclusive features are on the way — you will receive them all, free of charge, as soon as they are available.</string>
+    <string name="upgrade_support_header">Support Independent Development</string>
+    <string name="upgrade_support_desc">There is only one person behind this app. By upgrading you are not just unlocking features: you are keeping an independent project alive and helping it grow. Thank you for your support!</string>
     <string name="thanks">Thanks for your support!</string>
     <string name="buy_success">You are now a PRO user.\nA restart of the app is needed in order to unlock all the features and remove ads</string>
     <string name="error_buy_play">Google Play Store is not available.\nTry to open the Google Play Store or restart the device\nIf the problem persist, maybe your device is not Google Play certified: contact the manufacturer for more information</string>

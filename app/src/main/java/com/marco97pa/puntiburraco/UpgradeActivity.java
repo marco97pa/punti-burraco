@@ -14,6 +14,7 @@ import android.os.Bundle;
 
 import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.ProductDetails;
+import com.bumptech.glide.Glide;
 import com.anjlab.android.iab.v3.BillingProcessor;
 import com.anjlab.android.iab.v3.PurchaseInfo;
 import com.anjlab.android.iab.v3.SkuDetails;
@@ -38,7 +39,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import java.util.List;
 import java.util.Objects;
@@ -60,7 +60,6 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
     BillingProcessor bp;
     boolean isAvailable;
     private CollapsingToolbarLayout collapsingToolbar;
-    private TextView description;
     private ExtendedFloatingActionButton fab;
     private AppBarLayout appbar;
     private LinearLayout details_layout;
@@ -101,7 +100,6 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
         getSupportActionBar().setDisplayShowTitleEnabled(true);
 
         fab = (ExtendedFloatingActionButton) findViewById(R.id.fab);
-        description = (TextView) findViewById(R.id.description);
 
         //Check if the device is connected
         boolean isConnected = checkConnectivity(this);
@@ -121,6 +119,17 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
         }
 
         fab.setOnClickListener(view -> buy());
+
+        /* Animated feature previews: plain .gif resources played natively by
+         * Glide (it decodes them into an AnimatedDrawable that loops and
+         * pauses automatically when the view goes off screen).
+         * Swap app/src/main/res/raw/upgrade_*.gif with the real demos. */
+        Glide.with(this)
+                .load(R.raw.upgrade_share)
+                .into((android.widget.ImageView) findViewById(R.id.share_gif));
+        Glide.with(this)
+                .load(R.raw.upgrade_scoring)
+                .into((android.widget.ImageView) findViewById(R.id.scoring_gif));
 
     }
 
@@ -296,7 +305,10 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
                 ProductDetails pd = products.get(0);
                 collapsingToolbar.setTitle(purgeTitle(pd.getTitle()));
                 details_layout.setVisibility(View.VISIBLE);
-                description.setText(pd.getDescription());
+                /* The description text is local (R.string.full_description) so it
+                 * can be fully translated: Play's product description is shown
+                 * no more here. Only title and price come from the store.
+                 */
                 
                 ProductDetails.OneTimePurchaseOfferDetails offerDetails = pd.getOneTimePurchaseOfferDetails();
                 String price = (offerDetails != null) ? offerDetails.getFormattedPrice() : getString(R.string.buy);

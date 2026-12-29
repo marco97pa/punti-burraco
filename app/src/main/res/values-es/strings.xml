@@ -159,21 +159,17 @@
     <string name="host_or_join">Cualquiera puede unirse a una partida de otro jugador, pero solo un usuario PRO puede organizar una partida.</string>
     <string name="how_to_upgrade">Para organizar una partida y otras características interesantes, puedes actualizar a la versión PRO usando el botón a continuación</string>
     <string name="upgrade">Cambiar a PRO</string>
-    <string name="full_description">
-    \n¿Eres un buen jugador de buraco? Debe actualizar a la <b>versión PRO</b> de Puntos de Buraco para disfrutar de una experiencia sin publicidad y algunas características interesantes.
-    \n\nLa <b>versión PRO</b> incluye:
-    \n\n<big><b>Invita a amigos a unirse a tu partido</b></big>
-    \nJugar una partida y ver los resultados en diferentes dispositivos. Evita que tus amigos te lleven tu teléfono inteligente para ver el puntaje.
-    \nPuedes compartir tu coincidencia con cualquier persona dentro de un rango de 10 metros sin usar una conexión a Internet, ¡así que no te preocupes por tu plan de datos!
-    \nTus amigos no necesitan ser un usuario PRO para unirse a tus partidos
-    \n\n<big><b>Eliminar los anuncios</b></big>
-    \nDisfruta de una experiencia sin publicidad durante el juego
-    \n\n<big><b>Acceso a todas las futuras funciones exclusivas de PRO</b></big>
-    \nEsta aplicación está desarrollada activamente y estoy trabajando en nuevas funciones increíbles. Los recibirá tan pronto como estén disponibles.
-    \n\n<big><b>Apoyar</b></big>
-    \nSolo hay una persona detrás de esta aplicación: hago grandes esfuerzos para ofrecerte el mejor anotador de Buraco de Google Play Store
-    \nAl precio de un café, me ayudarás a trabajar en nuevas funciones.
-    </string>
+    <string name="upgrade_intro">¡Bienvenido a <b>@string/app_name PRO</b>! Actualizar a la versión PRO es una única compra que cuesta el precio de un café y desbloquea todo lo que hay debajo. Lo mejor de todo: apoyas directamente el desarrollo de esta aplicación, hecha con cariño por <b>un único desarrollador independiente</b> — sin empresas, sin grandes equipos, solo una persona dedicada a darte la mejor experiencia de marcador de Buraco.</string>
+    <string name="upgrade_share_header">Comparte tu Partida con Amigos Cercanos</string>
+    <string name="upgrade_share_desc">Jueguen juntos y vean los resultados en dispositivos distintos — ¡se acabó pasar el teléfono de mano en mano! Comparte tu partida con amigos en un radio de 10 metros, <b>incluso sin conexión a Internet</b>, así tu plan de datos se queda tranquilo. Tus amigos <b>no necesitan</b> la versión PRO para jugar contigo: pueden unirse a tus partidas con la versión gratuita.</string>
+    <string name="upgrade_scoring_header">Puntuación Personalizada</string>
+    <string name="upgrade_scoring_desc">Haz el juego tuyo: en Ajustes puedes editar todos los valores de puntuación (escaleras, cierre, penalizaciones…) para adaptarlos a las reglas de tu mesa.</string>
+    <string name="upgrade_noads_header">Sin Anuncios</string>
+    <string name="upgrade_noads_desc">Disfruta de un juego limpio y sin distracciones: con la versión PRO todos los anuncios se eliminan para siempre — nunca volverás a ver ni un solo anuncio mientras juegas.</string>
+    <string name="upgrade_more_header">Mucho Más Viene</string>
+    <string name="upgrade_more_desc">La aplicación se desarrolla activamente y nuevas funciones exclusivas PRO están en camino: las recibirás todas, gratis, en cuanto estén disponibles.</string>
+    <string name="upgrade_support_header">Apoya el Desarrollo Independiente</string>
+    <string name="upgrade_support_desc">Solo hay una persona detrás de esta aplicación. Al actualizar no solo desbloqueas funciones: mantienes vivo un proyecto independiente y lo ayudas a crecer. ¡Gracias por tu apoyo!</string>
     <string name="error">Error</string>
     <string name="error_network">No estas conectado</string>
     <string name="loading">Cargando…</string>

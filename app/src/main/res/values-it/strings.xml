@@ -183,21 +183,17 @@
     <string name="error_buy_generic">Errore generico durante la procedura d\'acquisto</string>
     <string name="error_buy_already_own">Possiedi già la versione PRO</string>
     <string name="only_for_pro">Questa funzione è disponibile solo per utenti PRO</string>
-    <string name="full_description">
-        \nSei un appassionato di Burraco? Dovresti passare alla <b>versione PRO</b> di Punti Burraco che ti offre un\'esperienza priva di pubblicità e tante funzioni aggiuntive.
-        \n\nLa <b>versione PRO</b> include:
-        \n\n<big><b>Invita gli amici a partecipare alle tue partite</b></big>
-        \nGiocate una partita insieme e vedi i punteggi su più dispositivi. Evita che gli amici ti chiedano continuamente il tuo telefono per vedere i risultati.
-        \nCon questa fantastica funzione puoi condividere i punteggi della partita in corso con chiunque nel raggio di 10 metri senza usare una connessione a Internet, quindi non preoccuparti di finire i Giga!
-        \nI tuoi amici <b>non</b> hanno bisogno di essere anche loro utenti PRO per partecipare alle tue partite
-        \n\n<big><b>Rimuovi la pubblicità</b></big>
-        \nUsa l\'app senza alcun banner pubblicitario
-        \n\n<big><b>Accesso a tutte le future funzioni aggiuntive per utenti PRO</b></big>
-        \nL\'app è in continuo sviluppo e sto lavorando a nuove funzionalità: nonappena saranno completate, potrai usufruirne senza ulteriori costi
-        \n\n<big><b>Supporta lo sviluppo</b></big>
-        \nDietro questa app c\'è un giovane sviluppatore indipendente: faccio molti sforzi per cercare di realizzare il miglior segnapunti di Burraco sul Play Store
-        \nAl prezzo di un caffè mi darai il supporto necessario affinchè possa lavorare su nuove funzionalità e mantenere l\'app compatibile con una vasta gamma di dispositivi
-    </string>
+    <string name="upgrade_intro">Benvenuto in <b>@string/app_name PRO</b>! Passare alla versione PRO è un pagamento una tantum che costa circa il prezzo di uncaffè e sblocca tutto quello che trovi qui sotto. La cosa migliore: supporti direttamente lo sviluppo di questa app, realizzata con passione da <b>un unico sviluppatore indipendente</b> — niente aziende, niente grandi team, solo una persona dedicata a offrirti la migliore esperienza di segnapunti per il Burraco.</string>
+    <string name="upgrade_share_header">Condividi la Partita con gli Amici Vicino a Te</string>
+    <string name="upgrade_share_desc">Giocate insieme e vedete i risultati su dispositivi diversi — niente a passare il telefono di mano in mano! Condividi la partita con gli amici entro 10 metri, <b>anche senza connessione a Internet</b>, così i tuoi Giga restano al sicuro. I tuoi amici <b>non</b> hanno bisogno della versione PRO per giocare con te: possono partecipare alle tue partite anche usando la versione gratuita.</string>
+    <string name="upgrade_scoring_header">Punteggi Personalizzati</string>
+    <string name="upgrade_scoring_desc">Rendi il gioco tuo: nelle Impostazioni puoi modificare ogni valore punteggio (scalate, chiusura, penalità…) per adattarlo alle regole della tua tavola.</string>
+    <string name="upgrade_noads_header">Niente Pubblicità</string>
+    <string name="upgrade_noads_desc">Goditi un gioco pulito e senza distrazioni: con la versione PRO tutti gli annunci vengono rimossi per sempre — non vedrai più una sola pubblicità mentre giochi.</string>
+    <string name="upgrade_more_header">Molto Altro in Arrivo</string>
+    <string name="upgrade_more_desc">L\'app è in continuo sviluppo e nuove fantastiche funzioni esclusive PRO sono in arrivo: le riceverai tutte, senza costi aggiuntivi, appena saranno disponibili.</string>
+    <string name="upgrade_support_header">Supporta lo Sviluppo Indipendente</string>
+    <string name="upgrade_support_desc">Dietro questa app c\'e una sola persona. Aggiornando alla versione PRO non sblocchi solo delle funzioni: mantieni in vita un progetto indipendente e lo aiuti a crescere. Grazie per il tuo supporto!</string>
     <string name="insert_name">Inserisci il nome del giocatore…</string>
     <string name="denied_perm_bluetooth">Hai negato il permesso di utilizzare il Bluetooth per trovare dispositivi nelle vicinanze</string>
     <string name="set_permissions">Controlla permessi app</string>
