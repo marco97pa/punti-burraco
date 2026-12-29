@@ -14,10 +14,9 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
+        android:background="?attr/colorSurface"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:popupTheme="@style/AppTheme.PopupOverlay"
-        app:titleTextColor="@color/appToolbarTitleText" />
+        app:titleTextColor="?attr/colorOnSurface" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"

@@ -209,7 +209,7 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
                 break;
         }
 
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.AppTheme_Dialog);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
         builder .setTitle(title)
                 .setMessage(description)
                 .setIcon(icon)
@@ -224,7 +224,7 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
     private void redeemPromoCode(){
         final String base_url = "https://play.google.com/redeem?code=";
 
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.AppTheme_Dialog);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
         builder.setTitle(getString(R.string.action_redeem));
         final EditText input = new EditText(this);
         // Specify the type of input expected

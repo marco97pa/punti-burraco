@@ -205,8 +205,8 @@ public class HistoryActivity extends AppCompatActivity {
         if (details != null){
             //if the saved score has details available then display them setting the webview
             //get Actual Theme Colors
-            String bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(this, R.color.dialogBackground)));
-            String txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(this, R.color.dialogText)));
+            String bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(this, R.color.md_surface_container)));
+            String txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(this, R.color.md_on_surface)));
             //Create header with colors
             String colors = "<html><body bgcolor=\"" + bgColor + "\" style=\"color: " + txtColor + "\">";
             String title = "<h3>" + getString(R.string.action_dpp) + "</h3>";

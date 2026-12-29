@@ -99,7 +99,7 @@ public class NearbyAdvertise {
 
                                 running = true;
 
-                                MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context, R.style.AppTheme_Dialog);
+                                MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
                                 builder .setTitle(context.getString(R.string.searching))
                                         .setMessage(context.getString(R.string.discoverable) + "\n" +
                                                 context.getString(R.string.open_nearby_hint, context.getString(R.string.app_name), context.getString(R.string.nav_mirroring)))
@@ -121,7 +121,7 @@ public class NearbyAdvertise {
                                         .setSmallIcon(R.drawable.ic_mirroring_black_24dp)
                                         .setContentTitle(context.getString(R.string.shared_match))
                                         .setContentText(context.getString(R.string.discoverable))
-                                        .setColor(ContextCompat.getColor(context, R.color.colorPrimary))
+                                        .setColor(ContextCompat.getColor(context, R.color.md_primary))
                                         .setOngoing(true)
                                         .setChannelId(CHANNEL_ID);
                                 NotificationManager mNotificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -135,7 +135,7 @@ public class NearbyAdvertise {
                                 // We were unable to start advertising.
                                 log.d( "We were unable to start advertising.");
 
-                                MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context, R.style.AppTheme_Dialog);
+                                MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
                                 builder .setTitle(context.getString(R.string.nearby_error))
                                         .setMessage(context.getString(R.string.nearby_error_d))
                                         .setCancelable(false)

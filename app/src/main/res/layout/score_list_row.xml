@@ -28,7 +28,7 @@
 
     <TextView
         android:id="@+id/date"
-        android:textColor="#999999"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:layout_width="wrap_content"
         android:layout_alignParentRight="true"
         android:layout_height="wrap_content" />

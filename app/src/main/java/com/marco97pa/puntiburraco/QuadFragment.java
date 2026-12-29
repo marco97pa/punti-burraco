@@ -202,8 +202,8 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
                 });
 
         //get Actual Theme Colors
-        bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(),R.color.dialogBackground)));
-        txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(),R.color.dialogText)));
+        bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(),R.color.md_surface_container)));
+        txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(),R.color.md_on_surface)));
         colors = "<html><body bgcolor='"+ bgColor +"' style='color: " + txtColor + "'>";
 
         textNome1.setOnClickListener(new View.OnClickListener() {
@@ -531,7 +531,7 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
                     }
                 }
                 else {
-                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity());
                     builder .setTitle(getString(R.string.join))
                             .setMessage(getString(R.string.only_for_pro))
                             .setIcon(R.drawable.ic_warning_24dp)
@@ -564,7 +564,7 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
         // get prompts.xml view
         LayoutInflater layoutInflater = LayoutInflater.from(getActivity());
         View promptView = layoutInflater.inflate(R.layout.input_squadra, null);
-        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity());
         alertDialogBuilder.setView(promptView);
 
         final EditText editText = (EditText) promptView.findViewById(R.id.edittext);
@@ -598,7 +598,7 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
         // get prompts.xml view
         LayoutInflater layoutInflater = LayoutInflater.from(getActivity());
         View promptView = layoutInflater.inflate(R.layout.input_squadra, null);
-        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity());
         alertDialogBuilder.setView(promptView);
 
         final EditText editText = (EditText) promptView.findViewById(R.id.edittext);
@@ -894,7 +894,7 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
                     //save event
                     saveScoreToFirebase(textNome1.getText().toString(), textNome2.getText().toString(), tot1, tot2);
                     //make alert
-                    MaterialAlertDialogBuilder builder=new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+                    MaterialAlertDialogBuilder builder=new MaterialAlertDialogBuilder(getActivity());
                     String out=textNome1.getText().toString();
                     out = out +" ";
                     out=out.concat(winText);
@@ -929,7 +929,7 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
                     //save event
                     saveScoreToFirebase(textNome1.getText().toString(), textNome2.getText().toString(), tot1, tot2);
                     //make alert
-                    MaterialAlertDialogBuilder builder=new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+                    MaterialAlertDialogBuilder builder=new MaterialAlertDialogBuilder(getActivity());
                     String out=textNome2.getText().toString();
                     out = out +" ";
                     out=out.concat(winText);
@@ -1204,7 +1204,7 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
     }
     //AVVIA SET NOMI
     public void showNoticeDialog() {
-        new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog)
+        new MaterialAlertDialogBuilder(getActivity())
                 .setTitle(getString(R.string.guida))
                 .setMessage(getString(R.string.change_name))
                 .show();

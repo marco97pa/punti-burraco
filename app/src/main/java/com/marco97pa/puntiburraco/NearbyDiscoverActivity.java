@@ -256,7 +256,7 @@ public class NearbyDiscoverActivity extends AppCompatActivity {
                             public void onFailure(@NonNull Exception e) {
                                 // We're unable to start discovering.
                                 log.e( "We're unable to start discovering: " + e);
-                                MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context, R.style.AppTheme_Dialog);
+                                MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
                                 builder .setTitle(context.getString(R.string.nearby_error))
                                         .setMessage(context.getString(R.string.nearby_error_d))
                                         .setCancelable(false)

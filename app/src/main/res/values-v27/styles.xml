@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.App.LibrariesWithoutInsetsSupport" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.App.LibrariesWithoutInsetsSupport" parent="AppTheme">
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:fitsSystemWindows">true</item>
     </style>

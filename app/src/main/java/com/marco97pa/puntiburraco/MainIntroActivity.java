@@ -26,8 +26,8 @@ public class MainIntroActivity extends IntroActivity {
                 .title(R.string.app_name)
                 .description(R.string.app_description)
                 .image(R.mipmap.ic_launcher_foreground)
-                .background(R.color.colorPrimary)
-                .backgroundDark(R.color.colorPrimaryDark)
+                .background(R.color.md_primary)
+                .backgroundDark(R.color.md_primaryDark)
                 .scrollable(true)
                 .build());
         //Second slide: Share with friends
@@ -35,8 +35,8 @@ public class MainIntroActivity extends IntroActivity {
                 .title(R.string.action_share)
                 .description(R.string.intro_share)
                 .image(R.drawable.ic_forum_white)
-                .background(R.color.colorAccent)
-                .backgroundDark(R.color.colorSecondary)
+                .background(R.color.md_primary)
+                .backgroundDark(R.color.md_secondary)
                 .scrollable(true)
                 .build());
         //Ask for Notification permission on Android 13+
@@ -46,8 +46,8 @@ public class MainIntroActivity extends IntroActivity {
                     .title(R.string.setting_notification)
                     .description(R.string.channel_description)
                     .image(R.drawable.baseline_notifications_active_24)
-                    .background(R.color.design_default_color_secondary)
-                    .backgroundDark(R.color.design_default_color_secondary_variant)
+                    .background(R.color.md_tertiary)
+                    .backgroundDark(R.color.md_tertiary_variant)
                     .scrollable(false)
                     .permission(Manifest.permission.POST_NOTIFICATIONS)
                     .build());
@@ -57,14 +57,14 @@ public class MainIntroActivity extends IntroActivity {
                 .title(R.string.intro_personalize)
                 .description(R.string.intro_set_input_method)
                 .image(R.drawable.cards_playing_outline)
-                .background(R.color.colorPrimary)
-                .backgroundDark(R.color.colorPrimaryDark)
+                .background(R.color.md_primary)
+                .backgroundDark(R.color.md_primaryDark)
                 .scrollable(true)
                 .build());
         //Fourth slide: choose your favourite method
         FragmentSlide loginSlide = new FragmentSlide.Builder()
                 .background(R.color.colorOnSecondary)
-                .backgroundDark(R.color.colorPrimaryDark)
+                .backgroundDark(R.color.md_primaryDark)
                 .fragment(InputMethodChooser.newInstance())
                 .build();
         addSlide(loginSlide);

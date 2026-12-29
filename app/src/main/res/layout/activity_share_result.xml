@@ -155,11 +155,19 @@
         android:id="@+id/bottom_sheet_share"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/dialogBackground"
+        android:background="@drawable/bg_bottom_sheet"
         android:orientation="vertical"
         app:behavior_hideable="true"
         app:behavior_skipCollapsed="true"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <View
+            android:layout_width="32dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_bottom_sheet_handle" />
 
         <LinearLayout
             android:id="@+id/bottom_sheet_share_facebook"
@@ -167,7 +175,7 @@
             android:layout_height="60dp"
             android:clickable="true"
             android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground"
+            android:foreground="?attr/selectableItemBackground"
             android:orientation="horizontal"
             android:padding="16dp">
 
@@ -184,7 +192,7 @@
                 android:layout_gravity="center"
                 android:layout_marginLeft="16dp"
                 android:text="@string/facebook"
-                android:textColor="@color/dialogText" />
+                android:textColor="?attr/colorOnSurface" />
         </LinearLayout>
 
         <LinearLayout
@@ -193,7 +201,7 @@
             android:layout_height="60dp"
             android:clickable="true"
             android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground"
+            android:foreground="?attr/selectableItemBackground"
             android:orientation="horizontal"
             android:padding="16dp">
 
@@ -210,7 +218,7 @@
                 android:layout_gravity="center"
                 android:layout_marginLeft="16dp"
                 android:text="@string/instagram"
-                android:textColor="@color/dialogText" />
+                android:textColor="?attr/colorOnSurface" />
         </LinearLayout>
 
         <LinearLayout
@@ -219,7 +227,7 @@
             android:layout_height="60dp"
             android:clickable="true"
             android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground"
+            android:foreground="?attr/selectableItemBackground"
             android:orientation="horizontal"
             android:padding="16dp">
 
@@ -235,7 +243,7 @@
                 android:layout_gravity="center"
                 android:layout_marginLeft="16dp"
                 android:text="@string/whatsapp"
-                android:textColor="@color/dialogText" />
+                android:textColor="?attr/colorOnSurface" />
         </LinearLayout>
 
         <LinearLayout
@@ -244,7 +252,7 @@
             android:layout_height="60dp"
             android:clickable="true"
             android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground"
+            android:foreground="?attr/selectableItemBackground"
             android:orientation="horizontal"
             android:padding="16dp">
 
@@ -259,7 +267,7 @@
                 android:layout_gravity="center"
                 android:layout_marginLeft="16dp"
                 android:text="@string/action_share"
-                android:textColor="@color/dialogText" />
+                android:textColor="?attr/colorOnSurface" />
         </LinearLayout>
     </LinearLayout>
 

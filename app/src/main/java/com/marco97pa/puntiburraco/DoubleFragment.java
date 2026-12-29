@@ -213,8 +213,8 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                 });
 
         //get Actual Theme Colors
-        bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(), R.color.dialogBackground)));
-        txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(), R.color.dialogText)));
+        bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(), R.color.md_surface_container)));
+        txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(), R.color.md_on_surface)));
         colors = "<html><body bgcolor='"+ bgColor +"' style='color: " + txtColor + "'>";
 
         //Invoking method to recover the state of an interrupted game
@@ -487,7 +487,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
         // get prompts.xml view
         LayoutInflater layoutInflater = LayoutInflater.from(getActivity());
         View promptView = layoutInflater.inflate(R.layout.input_gioc, null);
-        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity());
         alertDialogBuilder.setView(promptView);
 
         final EditText editText = (EditText) promptView.findViewById(R.id.edittext);
@@ -520,7 +520,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
         // get prompts.xml view
         LayoutInflater layoutInflater = LayoutInflater.from(getActivity());
         View promptView = layoutInflater.inflate(R.layout.input_gioc, null);
-        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+        MaterialAlertDialogBuilder alertDialogBuilder = new MaterialAlertDialogBuilder(getActivity());
         alertDialogBuilder.setView(promptView);
 
         final EditText editText = (EditText) promptView.findViewById(R.id.edittext);
@@ -635,7 +635,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                     }
                 }
                 else {
-                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity());
                     builder .setTitle(getString(R.string.join))
                             .setMessage(getString(R.string.only_for_pro))
                             .setIcon(R.drawable.ic_warning_24dp)
@@ -1028,7 +1028,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                         //save event
                         saveScoreToFirebase(textNome1.getText().toString(), textNome2.getText().toString(), tot1, tot2);
                         //make alert
-                        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+                        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity());
                         String out = textNome1.getText().toString();
                         out = out + " ";
                         out = out.concat(winText);
@@ -1063,7 +1063,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                         //save event
                         saveScoreToFirebase(textNome1.getText().toString(), textNome2.getText().toString(), tot1, tot2);
                         //make alert
-                        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog);
+                        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity());
                         String out = textNome2.getText().toString();
                         out = out + " ";
                         out = out.concat(winText);
@@ -1391,7 +1391,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
      * A little alert to help user change players names
      */
     public void showNoticeDialog() {
-        new MaterialAlertDialogBuilder(getActivity(), R.style.AppTheme_Dialog)
+        new MaterialAlertDialogBuilder(getActivity())
                 .setTitle(getString(R.string.guida))
                 .setMessage(getString(R.string.change_name))
                 .show();

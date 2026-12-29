@@ -1,20 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Material 3 color scheme, DAY variant.
+    Generated from the brand orange seed (#FF9800) with Google's official
+    Material Color Utilities (HCT / Tonal Spot), following the Material 3
+    color role specification. Night overrides: see values-night/colors.xml.
+-->
 <resources>
-    <color name="colorPrimary">#FFFF9800</color>
-    <color name="colorPrimaryDark">#FFF57C00</color>
-    <color name="colorAccent">#00B8D4</color>
-    <color name="colorSecondary">#0277BD</color>
-    <color name="colorOnSecondary">#fff</color>
-    <color name="colorBackground">#ffffff</color>
-    <color name="textColorHint">#9E9E9E</color>
-    <color name="textColorSecondary">#757575</color>
-    <color name="appToolbarTitleText">#fff</color>
-    <color name="dialogBackground">#fff</color>
-    <color name="dialogText">#000</color>
-    <color name="colorDialog">#00B8D4</color>
-    <color name="instagram">#e91e63</color>
-    <color name="facebook">#303F9F</color>
-    <color name="whatsapp">#075E54</color>
-    <color name="green">#00701a</color>
-    <color name="red">#8e0000</color>
+
+    <!-- Primary -->
+    <color name="md_primary">#8B5000</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#FFDCBE</color>
+    <color name="md_on_primary_container">#2C1600</color>
+
+    <!-- Secondary -->
+    <color name="md_secondary">#785839</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#FFDCBE</color>
+    <color name="md_on_secondary_container">#2C1601</color>
+
+    <!-- Tertiary -->
+    <color name="md_tertiary">#5F5E5C</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#E5E2DE</color>
+    <color name="md_on_tertiary_container">#1C1C1A</color>
+
+    <!-- Error -->
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+
+    <!-- Surfaces & background -->
+    <color name="md_background">#FFF8F5</color>
+    <color name="md_on_background">#231A11</color>
+    <color name="md_surface">#FFF8F5</color>
+    <color name="md_on_surface">#231A11</color>
+    <color name="md_surface_variant">#EDE0D7</color>
+    <color name="md_on_surface_variant">#4D453F</color>
+    <color name="md_surface_dim">#E9D7C9</color>
+    <color name="md_surface_bright">#FFF8F5</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#FFF5EE</color>
+    <color name="md_surface_container">#FFF1E7</color>
+    <color name="md_surface_container_high">#FFEADC</color>
+    <color name="md_surface_container_highest">#F7E5D7</color>
+
+    <!-- Inverse & outline -->
+    <color name="md_inverse_surface">#392E25</color>
+    <color name="md_inverse_on_surface">#FFEEE1</color>
+    <color name="md_inverse_primary">#FFB870</color>
+    <color name="md_outline">#7F756E</color>
+    <color name="md_outline_variant">#D1C4BB</color>
+    <color name="md_scrim">#000000</color>
+
+    <!-- Semantic (success / destructive actions) -->
+    <color name="md_positive">#146C2E</color>
+    <color name="md_on_positive">#FFFFFF</color>
+
+    <!-- Social brand colors (kept for recognition) -->
+    <color name="instagram">#E1306C</color>
+    <color name="facebook">#1877F2</color>
+    <color name="whatsapp">#25D366</color>
+
+    <!-- Legacy compatibility color aliases referenced by older layouts -->
+    <color name="textColorSecondary">@color/md_on_surface_variant</color>
+    <color name="colorSecondary">@color/md_secondary</color>
+    <color name="dialogBackground">@color/md_surface</color>
+    <color name="dialogText">@color/md_on_surface</color>
+    <color name="colorBackground">@color/md_background</color>
+    <color name="md_primaryDark">#5E3500</color>
+    <color name="md_tertiary_variant">#474744</color>
+    <color name="colorOnSecondary">@color/md_on_secondary</color>
+
 </resources>

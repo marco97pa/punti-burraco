@@ -184,10 +184,6 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             }
         }
 
-        //Set status bar color
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            getWindow().setStatusBarColor(ContextCompat.getColor(this,R.color.colorPrimaryDark));
-        }
 
         // Obtain the FirebaseAnalytics instance.
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
@@ -462,7 +458,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                         .setContentTitle(getString(R.string.notification))
                         .setContentText(description)
                         .setAutoCancel(true)
-                        .setColor(ContextCompat.getColor(this, R.color.colorPrimary))
+                        .setColor(ContextCompat.getColor(this, R.color.md_primary))
                         .setChannelId(CHANNEL_ID);
                 //Intent to open MainActivity (passing the actual player mode (fragment))
                 Intent launch_app = new Intent(this, MainActivity.class);
@@ -695,7 +691,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if(isConnected) {
             //I am using CustomTabs
             CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
-            builder.setToolbarColor(ContextCompat.getColor(this, R.color.colorPrimary));
+            builder.setToolbarColor(ContextCompat.getColor(this, R.color.md_primary));
             //BitmapFactory -> ImageDecoder per Android 9.0+ P fix
             Bitmap backButton = null;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P){
@@ -752,7 +748,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
         else{
             //If user is not connected, shows an alert
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.AppTheme_Dialog);
+            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
             builder .setTitle(title)
                     .setMessage(getString(R.string.errore_connection))
                     .setPositiveButton(getString(R.string.ok), new DialogInterface.OnClickListener() {
@@ -834,7 +830,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 .setNeutralButton(getString(R.string.dislike), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        MaterialAlertDialogBuilder builder2 = new MaterialAlertDialogBuilder(context, R.style.AppTheme_Dialog);
+                        MaterialAlertDialogBuilder builder2 = new MaterialAlertDialogBuilder(context);
                         builder2.setTitle(R.string.send_bug_report)
                                 .setMessage(getString(R.string.send_bug_report_question))
                                 .setPositiveButton(getString(R.string.ok), new DialogInterface.OnClickListener() {

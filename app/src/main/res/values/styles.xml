@@ -1,81 +1,117 @@
 <resources>
 
-    <!-- Base application theme. -->
+    <!-- ============================================================
+         Base application theme - Material 3, DayNight.
+         All color roles come from the orange-based scheme defined in
+         values/colors.xml (day) and values-night/colors.xml (night).
+         ============================================================ -->
     <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="colorSecondary">@color/colorSecondary</item>
-        <item name="colorOnSecondary">@color/colorOnSecondary</item>
-        <item name="colorSurface">@color/colorBackground</item>
-        <item name="colorOnSurface">@color/dialogText</item>
-        <item name="android:textColorSecondary">@color/textColorSecondary</item>
-        <item name="android:textColorHint">@color/textColorHint</item>
-        <!-- To change the popup menu and app text color  -->
-        <item name="android:textColor">@color/dialogText</item>
-        <item name="android:alertDialogTheme">@style/AppTheme.Dialog</item>
+
+        <!-- Color roles (M3 spec) -->
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/md_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/md_on_tertiary_container</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="colorOnBackground">@color/md_on_background</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/md_surface_dim</item>
+        <item name="colorSurfaceBright">@color/md_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/md_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/md_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
+        <item name="colorSurfaceInverse">@color/md_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/md_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/md_inverse_primary</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+        <item name="android:colorControlHighlight">@color/md_scrim</item>
+
+        <!-- Legacy AppCompat attributes still consumed by a few support
+             components (e.g. androidx.preference): map them to M3 roles. -->
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+
+        <!-- System bars: neutral surface with mode-aware icon contrast.
+             Activities opting into edge-to-edge override this in code. -->
+        <item name="android:statusBarColor">@color/md_surface</item>
+        <item name="android:navigationBarColor">@color/md_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- Components -->
+        <item name="floatingActionButtonStyle">@style/Widget.App.FloatingActionButton</item>
         <item name="alertDialogTheme">@style/AppTheme.Dialog</item>
-        <item name="materialAlertDialogTheme">@style/AppTheme.Dialog</item>
+        <item name="android:alertDialogTheme">@style/AppTheme.Dialog</item>
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
     </style>
 
-    <!-- Splash Screen theme -->
+    <!-- Splash screen: neutral backdrop, the adaptive splash icon carries
+         the orange brand color in both day and night. -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/colorPrimary</item>
+        <item name="windowSplashScreenBackground">@color/md_surface</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/splash</item>
         <item name="windowSplashScreenAnimationDuration">200</item>
         <item name="postSplashScreenTheme">@style/AppTheme</item>
     </style>
 
-    <style name="AppTheme.NoActionBar" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
+    <!-- Standard top app bar: neutral surface, on-surface content. -->
+    <style name="Widget.App.Toolbar" parent="Widget.AppCompat.Toolbar">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Material3.TitleLarge</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
     </style>
 
-    <style name="AppTheme.Dialog" parent="Theme.Material3.DayNight.Dialog.Alert">
-        <item name="android:buttonBarButtonStyle">@style/AppTheme.Dialog.Button</item>
-        <item name="buttonBarNegativeButtonStyle">@style/AppTheme.Dialog.Button</item>
-        <item name="buttonBarPositiveButtonStyle">@style/AppTheme.Dialog.Button</item>
-        <item name="buttonBarNeutralButtonStyle">@style/AppTheme.Dialog.Button</item>
-        <item name="buttonBarButtonStyle">@style/AppTheme.Dialog.Button</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="colorPrimary">@color/colorDialog</item>
+    <!-- Collapsing toolbar titles (Upgrade screen) -->
+    <style name="TextAppearance.App.CollapsingToolbar" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="AppTheme.Dialog.Button" parent="Widget.Material3.Button.TextButton">
-        <item name="backgroundTint">@android:color/transparent</item>
-        <item name="android:textColor">@color/colorDialog</item>
+    <!-- FABs use the brand primary (orange) with a contrasting icon. -->
+    <style name="Widget.App.FloatingActionButton" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="tint">?attr/colorOnPrimary</item>
     </style>
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <!-- AppCompat/framework AlertDialog theme (e.g. preference dialogs).
+         MaterialAlertDialogBuilder uses the library default theme. -->
+    <style name="AppTheme.Dialog" parent="Theme.Material3.DayNight.Dialog.Alert" />
 
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
-
-
-    <style name="AlertDialogRateTheme" parent="Theme.Material3.DayNight.Dialog.Alert">
-        <item name="buttonBarPositiveButtonStyle">@style/Alert.Button.Like</item>
-        <item name="buttonBarNeutralButtonStyle">@style/Alert.Button.Dislike</item>
+    <!-- Rate-the-app dialog: positive/negative text buttons. -->
+    <style name="AlertDialogRateTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.App.DialogButton.Positive</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.App.DialogButton.Negative</item>
     </style>
 
-    <style name="Alert.Button.Like" parent="Widget.Material3.Button.TextButton">
-        <item name="backgroundTint">@color/green</item>
-        <item name="rippleColor">@color/colorAccent</item>
-        <item name="android:textColor">@color/colorOnSecondary</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textAllCaps">false</item>
+    <style name="Widget.App.DialogButton.Positive" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/md_positive</item>
     </style>
 
-    <style name="Alert.Button.Dislike" parent="Widget.Material3.Button.TextButton">
-        <item name="backgroundTint">@android:color/transparent</item>
-        <item name="rippleColor">@color/colorAccent</item>
-        <item name="android:textColor">@color/red</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textAllCaps">false</item>
+    <style name="Widget.App.DialogButton.Negative" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorError</item>
     </style>
 
-    <style name="Theme.App.UCrop" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:fitsSystemWindows">true</item>
-    </style>
-
+    <!-- Legacy theme overlays referenced by app_bar_main.xml -->
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
 
 </resources>
