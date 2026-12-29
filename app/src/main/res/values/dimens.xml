@@ -17,4 +17,5 @@
     <dimen name="app_bar_height">180dp</dimen>
     <dimen name="text_margin">16dp</dimen>
     <dimen name="text_margin_top">28dp</dimen>
+    <dimen name="overlay_hand_symbol">-25dp</dimen>
 </resources>

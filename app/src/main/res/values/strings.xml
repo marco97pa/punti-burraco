@@ -57,6 +57,13 @@
     <string name="setting_schermo">Keep screen on</string>
     <string name="setting_schermo_d">Read the score without any hassle</string>
     <string name="setting_limite">Set win point</string>
+    <string name="setting_title_scoring">Scoring</string>
+    <string name="setting_points_clean">Clean Run points</string>
+    <string name="setting_points_semi">Semi-Clean Run points</string>
+    <string name="setting_points_dirty">Dirty Run points</string>
+    <string name="setting_points_closing">Closing points</string>
+    <string name="setting_points_nopots">No Pots penalty</string>
+    <string name="setting_scoring_pro_d">Custom scoring rules are available with Pro</string>
     <string name="setting_version">App version</string>
     <string name="setting_version_d">Unknown version</string>
     <string name="setting_sound">Sound</string>
@@ -113,6 +120,10 @@
     <string name="error">Error</string>
     <string name="error_network">You are not connected</string>
     <string name="add_point">Points added</string>
+    <string name="add_point_empty">No points inserted</string>
+    <string name="menu_dealer">Dealing player</string>
+    <string name="dealer_dialog_title">Who is dealing the cards?</string>
+    <string name="dealer_icon_desc">Dealing player</string>
     <string name="marshmallow_alert">Permission denied to read your External storage</string>
     <string name="marshmallow_alert_2">Permission denied to publish your score</string>
     <string name="guida">Guide</string>

@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?android:attr/colorBackground"
 >
 
     <LinearLayout
@@ -121,17 +122,37 @@
 
                 ads:layout_row="2" />
 
-            <androidx.emoji.widget.EmojiTextView
-                android:id="@+id/editNome1"
-                android:width="@dimen/tabella"
-                android:ems="10"
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/n1"
-                android:textAppearance="@style/TextAppearance.AppCompat.Large"
-
-                android:textSize="20sp"
+                android:orientation="horizontal"
                 ads:layout_column="0"
-                ads:layout_row="1" />
+                ads:layout_row="1">
+
+                <androidx.emoji.widget.EmojiTextView
+                    android:id="@+id/editNome1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:width="@dimen/tabella"
+                    android:gravity="center"
+                    android:ems="10"
+                    android:text="@string/n1"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+
+                    android:textSize="20sp" />
+
+                <ImageView
+                    android:id="@+id/dealer1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:contentDescription="@string/dealer_icon_desc"
+                    android:src="@drawable/ic_front_hand_24dp"
+                    android:translationX="@dimen/overlay_hand_symbol"
+                    android:visibility="gone"
+                    ads:tint="?attr/colorPrimary" />
+            </LinearLayout>
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editBP1"
@@ -227,8 +248,18 @@
 
                 ads:layout_row="2" />
 
-            <androidx.emoji.widget.EmojiTextView
-                android:id="@+id/editNome2"
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                ads:layout_column="1"
+                ads:layout_row="1">
+
+                <androidx.emoji.widget.EmojiTextView
+                    android:id="@+id/editNome2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                 android:width="@dimen/tabella"
                 android:ems="10"
                 android:gravity="center"
@@ -236,8 +267,20 @@
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
 
                 android:textSize="20sp"
-                ads:layout_column="1"
-                ads:layout_row="1" />
+                />
+
+                <ImageView
+                    android:id="@+id/dealer2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="4dp"
+                    android:contentDescription="@string/dealer_icon_desc"
+                    android:src="@drawable/ic_front_hand_24dp"
+                    android:translationX="@dimen/overlay_hand_symbol"
+                    android:visibility="gone"
+                    ads:tint="?attr/colorPrimary" />
+            </LinearLayout>
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/image2"

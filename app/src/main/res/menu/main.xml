@@ -11,7 +11,7 @@
     <!-- Hands detail -->
     <item android:id="@+id/action_dpp"
         android:title="@string/action_dpp"
-        android:icon="@drawable/ic_receipt_white_24dp"
+        android:icon="@drawable/ic_receipt_24"
         app:showAsAction="ifRoom" />
 
     <!-- Reset (starts a new game) -->
@@ -23,6 +23,12 @@
     <!-- Nearby Advertise button -->
     <item android:id="@+id/action_advertise"
         android:title="@string/join"
+        app:showAsAction="never" />
+
+    <!-- Manually choose who is dealing the cards -->
+    <item android:id="@+id/action_dealer"
+        android:title="@string/menu_dealer"
+        android:icon="@drawable/ic_front_hand_24dp"
         app:showAsAction="never" />
 
     <!-- Change names hint -->

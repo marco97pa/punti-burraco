@@ -12,6 +12,6 @@
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorSurface"
         app:titleTextColor="?attr/colorOnSurface"
-        app:navigationIcon="@drawable/ic_arrow_back" />
+        app:navigationIcon="@drawable/ic_nav_back" />
 
 </com.google.android.material.appbar.AppBarLayout>

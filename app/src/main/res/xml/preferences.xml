@@ -20,6 +20,62 @@
 
     </androidx.preference.PreferenceCategory>
 
+    <!-- Custom scoring values: Pro-only. The preferences are disabled
+         for non-Pro users by SettingsFragment (checked against "pro_user"). -->
+    <androidx.preference.PreferenceCategory android:title="@string/setting_title_scoring" android:key="scoring_settings">
+
+        <androidx.preference.Preference
+            android:key="scoring_pro_description"
+            android:selectable="false"
+            app:enableCopying="false" />
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue="200"
+            android:inputType="number"
+            android:key="points_clean"
+            android:maxLines="1"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:title="@string/setting_points_clean" />
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue="150"
+            android:inputType="number"
+            android:key="points_semi"
+            android:maxLines="1"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:title="@string/setting_points_semi" />
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue="100"
+            android:inputType="number"
+            android:key="points_dirty"
+            android:maxLines="1"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:title="@string/setting_points_dirty" />
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue="100"
+            android:inputType="number"
+            android:key="points_closing"
+            android:maxLines="1"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:title="@string/setting_points_closing" />
+
+        <androidx.preference.EditTextPreference
+            android:defaultValue="100"
+            android:inputType="number"
+            android:key="points_nopots"
+            android:maxLines="1"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:title="@string/setting_points_nopots" />
+
+    </androidx.preference.PreferenceCategory>
+
     <androidx.preference.PreferenceCategory
         android:title="@string/setting_title_pro" android:key="interface_settings">
 

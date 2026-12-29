@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <string name="delete_last_hand_message">The latest hand will be removed and the score restored to the previous totals.</string>
     <string name="app_name">Points Buraco</string>
 
     <!-- Side Menu -->
@@ -54,6 +55,13 @@
     <string name="setting_schermo">Keep screen on</string>
     <string name="setting_schermo_d">Read the score without any hassle</string>
     <string name="setting_limite">Set win point</string>
+    <string name="setting_title_scoring">Scoring</string>
+    <string name="setting_points_clean">Clean Run points</string>
+    <string name="setting_points_semi">Semi-Clean Run points</string>
+    <string name="setting_points_dirty">Dirty Run points</string>
+    <string name="setting_points_closing">Closing points</string>
+    <string name="setting_points_nopots">No Pots penalty</string>
+    <string name="setting_scoring_pro_d">Custom scoring rules are available with Pro</string>
     <string name="setting_version">App version</string>
     <string name="setting_version_d">Unknown version</string>
     <string name="setting_sound">Sound</string>
@@ -109,6 +117,10 @@
     <string name="error">Error</string>
     <string name="error_network">You are not connected</string>
     <string name="add_point">Points added</string>
+    <string name="add_point_empty">No points inserted</string>
+    <string name="menu_dealer">Dealing player</string>
+    <string name="dealer_dialog_title">Who is dealing the cards?</string>
+    <string name="dealer_icon_desc">Dealing player</string>
     <string name="marshmallow_alert">Permission denied to read your External storage</string>
     <string name="marshmallow_alert_2">Permission denied to publish your score</string>
     <string name="guida">Guide</string>
@@ -148,6 +160,7 @@
     <string name="how_to_upgrade">To host a match and other cool features, you can upgrade to the PRO version using the button below</string>
 
     <!-- In App Billing Strings -->
+    <string name="open_settings">Open settings</string>
     <string name="upgrade">Upgrade</string>
     <string name="loading">Loading…</string>
     <string name="action_restore">Restore purchases</string>
@@ -199,6 +212,11 @@
     <string name="denied_perm_wifi">Permission denied to find nearby devices using WiFi/Bluetooth</string>
     <string name="setting_version_os">Operating System Version</string>
     <string name="setting_version_sdk">App Target Version</string>
+    <string name="hand_number">Hand %1$d</string>
+    <string name="delete_last_hand">Delete last hand</string>
+    <string name="nearby_radio_off_title">Wi-Fi or Bluetooth are off</string>
+    <string name="nearby_radio_off_msg">Nearby matches require Wi-Fi and Bluetooth to be turned on. Enable them and try again.</string>
+    <string name="nearby_no_bluetooth_hw">This device can\'t host or join nearby matches because Bluetooth is not available (this happens on emulators). Use two physical devices instead.</string>
 
 </resources>
 

@@ -8,11 +8,21 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
+import android.text.InputType;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.appcompat.app.ActionBar;
+import androidx.preference.EditTextPreference;
+import androidx.preference.ListPreference;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
 
 import android.preference.PreferenceManager;
 import android.view.View;
@@ -40,11 +50,83 @@ import java.util.Random;
  * API Guide</a> for more information on developing a Settings UI.
  */
 
-public class SettingActivity extends AppCompatActivity {
+public class SettingActivity extends AppCompatActivity implements PreferenceFragmentCompat.OnPreferenceDisplayDialogCallback {
 
     public boolean onSupportNavigateUp() {
         onBackPressed();
         return true;
+    }
+
+    /**
+     * Preference dialogs ("limite", "theme") are shown as Material 3 dialogs
+     * via this callback, so they follow the active color palette: the default
+     * preference dialog fragments use the legacy AppCompat styling whose
+     * buttons end up purple instead of the themed primary color.
+     *
+     * @return true when the dialog has been handled here.
+     */
+    @Override
+    public boolean onPreferenceDisplayDialog(@NonNull PreferenceFragmentCompat caller, @NonNull Preference preference) {
+        if (preference instanceof EditTextPreference) {
+            showLimitDialog((EditTextPreference) preference);
+            return true;
+        }
+        if (preference instanceof ListPreference) {
+            showThemeDialog((ListPreference) preference);
+            return true;
+        }
+        return false;
+    }
+
+    private void showLimitDialog(final EditTextPreference preference) {
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setText(preference.getText());
+
+        // Material dialog content needs horizontal padding when a custom view is set.
+        int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+        FrameLayout container = new FrameLayout(this);
+        container.setPadding(padding, 0, padding, 0);
+        container.addView(input, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(preference.getDialogTitle() != null ? preference.getDialogTitle() : preference.getTitle())
+                .setView(container)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    String value = input.getText().toString().trim();
+                    preference.setText(value);
+                    preference.setSummary(value);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void showThemeDialog(final ListPreference preference) {
+        final CharSequence[] entries = preference.getEntries();
+        final CharSequence[] values = preference.getEntryValues();
+        if (entries == null || values == null) {
+            return;
+        }
+        final int[] selected = {0};
+        String currentValue = preference.getValue();
+        for (int i = 0; i < values.length; i++) {
+            if (values[i].toString().equals(currentValue)) {
+                selected[0] = i;
+                break;
+            }
+        }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(preference.getDialogTitle() != null ? preference.getDialogTitle() : preference.getTitle())
+                .setSingleChoiceItems(entries, selected[0], (dialog, which) -> selected[0] = which)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    // Persisting the value triggers onSharedPreferenceChanged in
+                    // SettingsFragment, which applies the theme and the summary.
+                    preference.setValue(values[selected[0]].toString());
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
 

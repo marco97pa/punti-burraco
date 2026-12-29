@@ -210,6 +210,29 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
         editTextPref
                 .setSummary(sp.getString("limite", "2005"));
 
+        //Sets labels of the custom scoring values and locks them for non-Pro users
+        boolean isPro = sp.getBoolean("pro_user", false);
+        String[][] scoringKeys = {
+                {"points_clean", "200"},
+                {"points_semi", "150"},
+                {"points_dirty", "100"},
+                {"points_closing", "100"},
+                {"points_nopots", "100"}
+        };
+        for (String[] scoringKey : scoringKeys) {
+            EditTextPreference scoringPref = (EditTextPreference) findPreference(scoringKey[0]);
+            scoringPref.setSummary(sp.getString(scoringKey[0], scoringKey[1]));
+            //Custom scoring rules are a Pro feature
+            scoringPref.setEnabled(isPro);
+        }
+        Preference scoringDesc = findPreference("scoring_pro_description");
+        if (!isPro) {
+            scoringDesc.setSummary(R.string.setting_scoring_pro_d);
+            scoringDesc.setVisible(true);
+        } else {
+            scoringDesc.setVisible(false);
+        }
+
         //Sets the theme setting
         ListPreference ListPrefTheme = (ListPreference) findPreference("theme");
         ArrayList<String> theme_values = new ArrayList<String>(Arrays.asList(getResources().getStringArray(R.array.theme_values)));

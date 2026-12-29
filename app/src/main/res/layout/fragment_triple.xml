@@ -3,7 +3,8 @@
     xmlns:grid="http://schemas.android.com/apk/res-auto"
     xmlns:ads="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="?android:attr/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -63,8 +64,16 @@
                 grid:layout_gravity="center" />
 
 
-            <androidx.emoji.widget.EmojiTextView
-                android:id="@+id/editNome1"
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                grid:layout_column="0"
+                grid:layout_row="1">
+
+                <androidx.emoji.widget.EmojiTextView
+                    android:id="@+id/editNome1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:width="@dimen/tab"
@@ -73,11 +82,30 @@
                 android:text="@string/g1"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:textSize="18sp"
-                grid:layout_column="0"
-                grid:layout_row="1" />
+                />
+                <ImageView
+                    android:id="@+id/dealer1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="4dp"
+                    android:contentDescription="@string/dealer_icon_desc"
+                    android:src="@drawable/ic_front_hand_24dp"
+                    android:translationX="@dimen/overlay_hand_symbol"
+                    android:visibility="gone"
+                    grid:tint="?attr/colorPrimary" />
+            </LinearLayout>
 
-            <androidx.emoji.widget.EmojiTextView
-                android:id="@+id/editNome2"
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                grid:layout_column="1"
+                grid:layout_row="1">
+
+                <androidx.emoji.widget.EmojiTextView
+                    android:id="@+id/editNome2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:width="@dimen/tab"
@@ -86,11 +114,31 @@
                 android:text="@string/g2"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:textSize="18sp"
-                grid:layout_column="1"
-                grid:layout_row="1" />
+                />
 
-            <androidx.emoji.widget.EmojiTextView
-                android:id="@+id/editNome3"
+                <ImageView
+                    android:id="@+id/dealer2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="4dp"
+                    android:contentDescription="@string/dealer_icon_desc"
+                    android:src="@drawable/ic_front_hand_24dp"
+                    android:translationX="@dimen/overlay_hand_symbol"
+                    android:visibility="gone"
+                    grid:tint="?attr/colorPrimary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                grid:layout_column="2"
+                grid:layout_row="1">
+
+                <androidx.emoji.widget.EmojiTextView
+                    android:id="@+id/editNome3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:width="@dimen/tab"
@@ -99,8 +147,19 @@
                 android:text="@string/g3"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
                 android:textSize="18sp"
-                grid:layout_column="2"
-                grid:layout_row="1" />
+                />
+                <ImageView
+                    android:id="@+id/dealer3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="4dp"
+                    android:contentDescription="@string/dealer_icon_desc"
+                    android:src="@drawable/ic_front_hand_24dp"
+                    android:translationX="@dimen/overlay_hand_symbol"
+                    android:visibility="gone"
+                    grid:tint="?attr/colorPrimary" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/Punti1"

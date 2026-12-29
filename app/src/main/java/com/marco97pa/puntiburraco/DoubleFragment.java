@@ -111,6 +111,9 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
     private EditText PM1, PM2; //Points in hand EditText
     private CheckBox CH1, CH2, PZ1, PZ2; //Close and No Pots Checkbox
     private ImageView IMG1, IMG2; //Images of players
+    private ImageView DEALER1, DEALER2; //Front-hand icon of the dealing player
+    int dealer = 0; //Index (0-based) of the player dealing the cards this turn
+    int old_dealer = 0; //Dealing player before the last "add points" (used to undo)
     private AdView mAdView;
     final int PDefault=0;
     boolean win=false; //Actual state of game
@@ -176,6 +179,8 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
 
         IMG1= (ImageView) rootView.findViewById(R.id.image1);
         IMG2= (ImageView) rootView.findViewById(R.id.image2);
+        DEALER1 = (ImageView) rootView.findViewById(R.id.dealer1);
+        DEALER2 = (ImageView) rootView.findViewById(R.id.dealer2);
 
         sound = MediaPlayer.create(getActivity(), R.raw.fischio);
 
@@ -191,6 +196,9 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
             });
 
             showAds();
+        }
+        else{
+            mAdView.setVisibility(View.GONE);
         }
 
         // Registers a photo picker activity launcher in single-select mode.
@@ -591,6 +599,11 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                 showDettPuntParz();
                 return true;
 
+            case R.id.action_dealer:
+                //Manually change the player dealing the cards
+                showDealerDialog();
+                return true;
+
             case R.id.action_advertise:
                 SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
                 Boolean isPro = sharedPref.getBoolean("pro_user", false) ;
@@ -693,6 +706,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
         editor.putBoolean("CH2",CH2.isChecked());
         editor.putBoolean("PZ1",PZ1.isChecked());
         editor.putBoolean("PZ2",PZ2.isChecked());
+        editor.putInt("dealer", dealer);
 
         editor.apply();
     }
@@ -783,6 +797,9 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
         CH2.setChecked(sharedPref.getBoolean("CH2", false));
         PZ1.setChecked(sharedPref.getBoolean("PZ1", false));
         PZ2.setChecked(sharedPref.getBoolean("PZ2", false));
+        //The dealing player must survive configuration changes too
+        dealer = sharedPref.getInt("dealer", 0);
+        updateDealerIcon();
     }
 
     public void openInsert(){
@@ -842,6 +859,9 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
         punti1.setText(Integer.toString(tot1));
         punti2.setText(Integer.toString(tot2));
         win=false;
+        //A new game starts again with the first player dealing
+        dealer = 0;
+        updateDealerIcon();
         //save all
         onSave();
         saveEditedViews();
@@ -866,12 +886,93 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
      * Closing = 100 points
      * No Pots = -100 points
      */
+    /**
+     * @return true when the user hasn't inserted any score and hasn't ticked
+     * any checkbox: adding points in this state would only add 0 to everyone.
+     */
+    private boolean allInputsEmpty() {
+        return BP1.getText().toString().isEmpty() && BI1.getText().toString().isEmpty()
+                && BS1.getText().toString().isEmpty() && PN1.getText().toString().isEmpty()
+                && PM1.getText().toString().isEmpty() && PB1.getText().toString().isEmpty()
+                && BP2.getText().toString().isEmpty() && BI2.getText().toString().isEmpty()
+                && BS2.getText().toString().isEmpty() && PN2.getText().toString().isEmpty()
+                && PM2.getText().toString().isEmpty() && PB2.getText().toString().isEmpty()
+                && !CH1.isChecked() && !CH2.isChecked()
+                && !PZ1.isChecked() && !PZ2.isChecked();
+    }
+
+    /**
+     * CUSTOM SCORING VALUES
+     * Reads a scoring value from the default SharedPreferences (Pro users can
+     * customize the points of each hand event in the settings), falling back
+     * to the classic value if the stored one is not a valid number.
+     */
+    private int getScoringValue(SharedPreferences sp, String key, int defaultValue) {
+        try {
+            return Integer.parseInt(sp.getString(key, Integer.toString(defaultValue)).trim());
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    /**
+     * DEALING PLAYER ICON
+     * Shows the "front hand" icon only next to the name of the player
+     * who is dealing the cards for the current turn.
+     */
+    private void updateDealerIcon() {
+        DEALER1.setVisibility(dealer == 0 ? View.VISIBLE : View.GONE);
+        DEALER2.setVisibility(dealer == 1 ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * Manually change the dealing player from the options menu.
+     * The chosen player is highlighted in the single-choice list and
+     * the icon is updated (and persisted) immediately.
+     */
+    private void showDealerDialog() {
+        final String[] names = {
+                textNome1.getText().toString(),
+                textNome2.getText().toString()
+        };
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity());
+        builder.setTitle(getString(R.string.dealer_dialog_title))
+                .setSingleChoiceItems(names, dealer, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dealer = which;
+                        updateDealerIcon();
+                        saveEditedViews();
+                        dialog.dismiss();
+                        if (advertise != null && advertise.isRunning()) {
+                            advertise.update(getMatchState());
+                        }
+                    }
+                });
+        builder.show();
+    }
+
     public void openStart(){
         try {
             //Checks if there are errors in user input
             boolean ciSonoErrori = checkErrors();
             //If there aren't errors, we can start
             if (ciSonoErrori == false) {
+
+                //Adding with every field empty (and no checkbox ticked) would
+                //only add 0 to both players: skip it and let the user know.
+                if (allInputsEmpty()) {
+                    Snackbar.make(getView(), getString(R.string.add_point_empty), Snackbar.LENGTH_SHORT).show();
+                    return;
+                }
+
+                //Custom scoring values (editable by Pro users in the settings)
+                SharedPreferences scorePref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
+                int ptsClean = getScoringValue(scorePref, "points_clean", 200);
+                int ptsSemi = getScoringValue(scorePref, "points_semi", 150);
+                int ptsDirty = getScoringValue(scorePref, "points_dirty", 100);
+                int ptsClosing = getScoringValue(scorePref, "points_closing", 100);
+                int ptsNoPots = getScoringValue(scorePref, "points_nopots", 100);
 
                 //Getting values from user. If some fields are empty (aka ""), then they will be considered zero
                 if (BP1.getText().toString().matches("")) {
@@ -915,15 +1016,15 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                 old_tot2 = tot2;
 
                 //Calculating new total
-                tot1 = tot1 + (((bp1 * 200) + (bi1 * 100) + (bs1 * 150) + pn1 + pb1) - pm1);
+                tot1 = tot1 + (((bp1 * ptsClean) + (bi1 * ptsDirty) + (bs1 * ptsSemi) + pn1 + pb1) - pm1);
 
                 //Adding Closing points
                 if (CH1.isChecked()) {
-                    tot1 = tot1 + 100;
+                    tot1 = tot1 + ptsClosing;
                 }
                 //Subtract No Pots points
                 if (PZ1.isChecked()) {
-                    tot1 = tot1 - 100;
+                    tot1 = tot1 - ptsNoPots;
                 }
 
                 //Set the new score to the TextView
@@ -961,13 +1062,13 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                 }
 
                 //Calculating total
-                tot2 = tot2 + (((bp2 * 200) + (bi2 * 100) + (bs2 * 150) + pn2 + pb2) - pm2);
+                tot2 = tot2 + (((bp2 * ptsClean) + (bi2 * ptsDirty) + (bs2 * ptsSemi) + pn2 + pb2) - pm2);
 
                 if (CH2.isChecked()) {
-                    tot2 = tot2 + 100;
+                    tot2 = tot2 + ptsClosing;
                 }
                 if (PZ2.isChecked()) {
-                    tot2 = tot2 - 100;
+                    tot2 = tot2 - ptsNoPots;
                 }
                 //Set the new score to the TextView
                 punti2.setText(Integer.toString(tot2));
@@ -1089,6 +1190,11 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                         dialog.show();
                     }
                 }
+                //The deal passes to the next player after each completed turn
+                old_dealer = dealer;
+                dealer = (dealer + 1) % 2;
+                updateDealerIcon();
+
                 //save the new score
                 onSave();
                 saveEditedViews();
@@ -1113,9 +1219,13 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
             // Code to undo the user's last action
             tot1=old_tot1;
             tot2=old_tot2;
+            //Undo the dealer rotation as well
+            dealer = old_dealer;
+            updateDealerIcon();
             punti1.setText(Integer.toString(tot1));
             punti2.setText(Integer.toString(tot2));
             onSave();
+            saveEditedViews();
             //advertise
             if(advertise != null && advertise.isRunning()) {
                 log.d( "Advertising: " + getMatchState());

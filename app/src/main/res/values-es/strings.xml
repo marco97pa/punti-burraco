@@ -50,6 +50,13 @@
     <string name="setting_schermo">Mantener la pantalla en</string>
     <string name="setting_schermo_d">Lea y actualice sus puntuaciones cómodamente y sin interrupción</string>
     <string name="setting_limite">Establecer puntaje final</string>
+    <string name="setting_title_scoring">Puntuación</string>
+    <string name="setting_points_clean">Puntos burraco limpio</string>
+    <string name="setting_points_semi">Puntos burraco semilimpio</string>
+    <string name="setting_points_dirty">Puntos burraco sucio</string>
+    <string name="setting_points_closing">Puntos de cierre</string>
+    <string name="setting_points_nopots">Penalización sin pozos</string>
+    <string name="setting_scoring_pro_d">Las reglas de puntuación personalizadas están disponibles con PRO</string>
     <string name="setting_version">Versión de la aplicación</string>
     <string name="setting_version_d">Desconocido</string>
     <string name="setting_sound">Sonidos</string>
@@ -88,6 +95,10 @@
     <string name="ko">Cancelar</string>
     <string name="close">Cerca</string>
     <string name="add_point">Puntos añadidos</string>
+    <string name="add_point_empty">Ningún punto introducido</string>
+    <string name="menu_dealer">Repartidor</string>
+    <string name="dealer_dialog_title">¿Quién reparte las cartas?</string>
+    <string name="dealer_icon_desc">Jugador que reparte</string>
     <string name="marshmallow_alert">Te has negado a ver tus fotos</string>
     <string name="marshmallow_alert_2">Has rechazado el permiso para compartir tu resultado.</string>
     <string name="guida">Ayudar</string>

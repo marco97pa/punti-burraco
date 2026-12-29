@@ -103,6 +103,9 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
     private EditText PM1, PM2;
     private CheckBox CH1, CH2, PZ1, PZ2;
     private ImageView IMG1, IMG2;
+    private ImageView DEALER1, DEALER2; //Front-hand icon of the dealing team
+    int dealer = 0; //Index (0-based) of the team dealing the cards this turn
+    int old_dealer = 0; //Dealing team before the last "add points" (used to undo)
     private AdView mAdView;
     final int PDefault=0;
     boolean win=false;
@@ -161,6 +164,8 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
 
         IMG1= (ImageView) rootView.findViewById(R.id.image1);
         IMG2= (ImageView) rootView.findViewById(R.id.image2);
+        DEALER1 = (ImageView) rootView.findViewById(R.id.dealer1);
+        DEALER2 = (ImageView) rootView.findViewById(R.id.dealer2);
 
         sound = MediaPlayer.create(getActivity(), R.raw.fischio);
 
@@ -175,6 +180,9 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
             });
 
             showAds();
+        }
+        else{
+            mAdView.setVisibility(View.GONE);
         }
 
         Restore();
@@ -489,6 +497,10 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
             case R.id.action_dpp:
                 showDettPuntParz();
                 return true;
+            case R.id.action_dealer:
+                //Manually change the team dealing the cards
+                showDealerDialog();
+                return true;
             case R.id.action_advertise:
                 SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
                 Boolean isPro = sharedPref.getBoolean("pro_user", false) ;
@@ -715,6 +727,7 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
         editor.putBoolean("CH2",CH2.isChecked());
         editor.putBoolean("PZ1",PZ1.isChecked());
         editor.putBoolean("PZ2",PZ2.isChecked());
+        editor.putInt("dealer", dealer);
 
         editor.apply();
     }
@@ -738,6 +751,9 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
         CH2.setChecked(sharedPref.getBoolean("CH2", false));
         PZ1.setChecked(sharedPref.getBoolean("PZ1", false));
         PZ2.setChecked(sharedPref.getBoolean("PZ2", false));
+        //The dealing team must survive configuration changes too
+        dealer = sharedPref.getInt("dealer", 0);
+        updateDealerIcon();
     }
 
     //RIPRISTINO NOMI
@@ -778,6 +794,9 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
         PZ2.setChecked(false);
         tot1=0;
         tot2=0;
+        //A new game starts again with the first team dealing
+        dealer = 0;
+        updateDealerIcon();
         punti1.setText(Integer.toString(tot1));
         punti2.setText(Integer.toString(tot2));
         win=false;
@@ -799,11 +818,91 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
         ((MainActivity)getActivity()).setMenuAlternative(false);
         Snackbar.make(getView(), R.string.reset, Snackbar.LENGTH_SHORT).show();
     }
+    /**
+     * @return true when the user hasn't inserted any score and hasn't ticked
+     * any checkbox: adding points in this state would only add 0 to everyone.
+     */
+    private boolean allInputsEmpty() {
+        return BP1.getText().toString().isEmpty() && BI1.getText().toString().isEmpty()
+                && BS1.getText().toString().isEmpty() && PN1.getText().toString().isEmpty()
+                && PM1.getText().toString().isEmpty() && PB1.getText().toString().isEmpty()
+                && BP2.getText().toString().isEmpty() && BI2.getText().toString().isEmpty()
+                && BS2.getText().toString().isEmpty() && PN2.getText().toString().isEmpty()
+                && PM2.getText().toString().isEmpty() && PB2.getText().toString().isEmpty()
+                && !CH1.isChecked() && !CH2.isChecked()
+                && !PZ1.isChecked() && !PZ2.isChecked();
+    }
+
+    /**
+     * CUSTOM SCORING VALUES
+     * Reads a scoring value from the default SharedPreferences (Pro users can
+     * customize the points of each hand event in the settings), falling back
+     * to the classic value if the stored one is not a valid number.
+     */
+    private int getScoringValue(SharedPreferences sp, String key, int defaultValue) {
+        try {
+            return Integer.parseInt(sp.getString(key, Integer.toString(defaultValue)).trim());
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    /**
+     * DEALING PLAYER ICON
+     * Shows the "front hand" icon only next to the name of the team
+     * (2 players) dealing the cards for the current turn.
+     */
+    private void updateDealerIcon() {
+        DEALER1.setVisibility(dealer == 0 ? View.VISIBLE : View.GONE);
+        DEALER2.setVisibility(dealer == 1 ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * Manually change the dealing team from the options menu.
+     * The chosen team is highlighted in the single-choice list and
+     * the icon is updated (and persisted) immediately.
+     */
+    private void showDealerDialog() {
+        final String[] names = {
+                textNome1.getText().toString(),
+                textNome2.getText().toString()
+        };
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity());
+        builder.setTitle(getString(R.string.dealer_dialog_title))
+                .setSingleChoiceItems(names, dealer, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dealer = which;
+                        updateDealerIcon();
+                        saveEditedViews();
+                        dialog.dismiss();
+                        if (advertise != null && advertise.isRunning()) {
+                            advertise.update(getMatchState());
+                        }
+                    }
+                });
+        builder.show();
+    }
+
     //AVVIA CALCOLO PUNTI
     public void openStart(){
         try{
         boolean ciSonoErrori=checkErrors();
         if(ciSonoErrori==false){
+            //Adding with every field empty (and no checkbox ticked) would only
+            //add 0 to all players: skip it and let the user know instead.
+            if(allInputsEmpty()){
+                Snackbar.make(getView(), getString(R.string.add_point_empty), Snackbar.LENGTH_SHORT).show();
+                return;
+            }
+
+            //Custom scoring values (editable by Pro users in the settings)
+            SharedPreferences scorePref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
+            int ptsClean = getScoringValue(scorePref, "points_clean", 200);
+            int ptsSemi = getScoringValue(scorePref, "points_semi", 150);
+            int ptsDirty = getScoringValue(scorePref, "points_dirty", 100);
+            int ptsClosing = getScoringValue(scorePref, "points_closing", 100);
+            int ptsNoPots = getScoringValue(scorePref, "points_nopots", 100);
             if(BP1.getText().toString().matches("")){bp1=0;}
             else{bp1 = Integer.parseInt(BP1.getText().toString());}
             if(BI1.getText().toString().matches("")){bi1=0;}
@@ -827,12 +926,12 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
             old_tot1 = tot1;
             old_tot2 = tot2;
 
-            tot1=tot1+( ((bp1*200)+(bi1*100)+(bs1*150)+pn1+pb1)-pm1);
+            tot1=tot1+( ((bp1*ptsClean)+(bi1*ptsDirty)+(bs1*ptsSemi)+pn1+pb1)-pm1);
             if (CH1.isChecked()) {
-                tot1=tot1+100;
+                tot1=tot1+ptsClosing;
             }
             if (PZ1.isChecked()) {
-                tot1=tot1-100;
+                tot1=tot1-ptsNoPots;
             }
             punti1.setText(Integer.toString(tot1));
             if(BP2.getText().toString().matches("")){bp2=0;}
@@ -845,12 +944,12 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
             else{pn2 = Integer.parseInt(PN2.getText().toString());}
             if(PM2.getText().toString().matches("")){pm2=0;}
             else{pm2 = Integer.parseInt(PM2.getText().toString());}
-            tot2=tot2+( ((bp2*200)+(bi2*100)+(bs2*150)+pn2+pb2)-pm2);
+            tot2=tot2+( ((bp2*ptsClean)+(bi2*ptsDirty)+(bs2*ptsSemi)+pn2+pb2)-pm2);
             if (CH2.isChecked()) {
-                tot2=tot2+100;
+                tot2=tot2+ptsClosing;
             }
             if (PZ2.isChecked()) {
-                tot2=tot2-100;
+                tot2=tot2-ptsNoPots;
             }
             punti2.setText(Integer.toString(tot2));
             //genera il dpp
@@ -954,6 +1053,10 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
                     dialog.show();
                 }
             }
+            //The deal passes to the next team after each completed turn
+            old_dealer = dealer;
+            dealer = (dealer + 1) % 2;
+            updateDealerIcon();
             //salva
             onSave();
             saveEditedViews();
@@ -979,9 +1082,13 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
             // Code to undo the user's last action
             tot1=old_tot1;
             tot2=old_tot2;
+            //Undo the dealer rotation as well
+            dealer = old_dealer;
+            updateDealerIcon();
             punti1.setText(Integer.toString(tot1));
             punti2.setText(Integer.toString(tot2));
             onSave();
+            saveEditedViews();
             //advertise
             if(advertise != null && advertise.isRunning()) {
                 log.d( "Advertising: " + getMatchState());

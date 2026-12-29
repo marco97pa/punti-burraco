@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <string name="hand_number">%1$dª mano</string>
+    <string name="delete_last_hand">Cancella ultima mano</string>
+    <string name="delete_last_hand_message">L\'ultima mano verrà eliminata e i risultati verranno ripristinati allo stato precedente</string>
     <string name="app_name">Punti Burraco</string>
 
     <!-- Side Menu -->
@@ -49,6 +52,13 @@
     <string name="setting_schermo">Mantieni lo schermo acceso</string>
     <string name="setting_schermo_d">Leggi e aggiorna i punteggi comodamente e senza interruzioni</string>
     <string name="setting_limite">Imposta punteggio di arrivo</string>
+    <string name="setting_title_scoring">Punteggio</string>
+    <string name="setting_points_clean">Punti Burraco pulito</string>
+    <string name="setting_points_semi">Punti Burraco semipulito</string>
+    <string name="setting_points_dirty">Punti Burraco sporco</string>
+    <string name="setting_points_closing">Punti chiusura</string>
+    <string name="setting_points_nopots">Penalità senza pozzetto</string>
+    <string name="setting_scoring_pro_d">Le regole di punteggio personalizzate sono disponibili con la versione PRO</string>
     <string name="setting_version">Versione app</string>
     <string name="setting_version_d">Versione sconosciuta</string>
     <string name="setting_sound">Suoni</string>
@@ -87,6 +97,10 @@
     <string name="ko">Annulla</string>
     <string name="close">Chiudi</string>
     <string name="add_point">Punti aggiunti</string>
+    <string name="add_point_empty">Nessun punteggio inserito</string>
+    <string name="menu_dealer">Chi distribuisce</string>
+    <string name="dealer_dialog_title">Chi distribuisce le carte?</string>
+    <string name="dealer_icon_desc">Giocatore che distribuisce</string>
     <string name="marshmallow_alert">Hai rifiutato il permesso di visualizzare le tue foto</string>
     <string name="marshmallow_alert_2">Hai rifiutato il permesso di condividere il tuo risultato</string>
     <string name="guida">Guida</string>

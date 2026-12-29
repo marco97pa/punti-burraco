@@ -106,6 +106,9 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
     private CheckBox RB1, RB2, RB3;
     private CheckBox PZ1, PZ2, PZ3;
     private ImageView IMG1, IMG2, IMG3; //Images of players
+    private ImageView DEALER1, DEALER2, DEALER3; //Front-hand icon of the dealing player
+    int dealer = 0; //Index (0-based) of the player dealing the cards this turn
+    int old_dealer = 0; //Dealing player before the last "add points" (used to undo)
     boolean check1=false, check2=false, check3=false;
     int SET, input_method;
     private AdView mAdView;
@@ -187,7 +190,10 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
         PB3 = (EditText) rootView.findViewById(R.id.editPB3);
         IMG1= (ImageView) rootView.findViewById(R.id.image1);
         IMG2= (ImageView) rootView.findViewById(R.id.image2);
-        IMG3= (ImageView) rootView.findViewById(R.id.image3); 
+        IMG3= (ImageView) rootView.findViewById(R.id.image3);
+        DEALER1 = (ImageView) rootView.findViewById(R.id.dealer1);
+        DEALER2 = (ImageView) rootView.findViewById(R.id.dealer2);
+        DEALER3 = (ImageView) rootView.findViewById(R.id.dealer3); 
 
         sound = MediaPlayer.create(getActivity(), R.raw.fischio);
 
@@ -202,6 +208,9 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
             });
 
             showAds();
+        }
+        else{
+            mAdView.setVisibility(View.GONE);
         }
 
         // Obtain the FirebaseAnalytics instance.
@@ -310,26 +319,8 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                     RB1.setChecked(false);
                 }
                 else{
-                    if(PN3.getVisibility()==View.VISIBLE){
-                        SET=View.INVISIBLE;
-                    }
-                    else{
-                        SET=View.VISIBLE;
-                    }
-                    PN3.setVisibility(SET);
-                    if(input_method == 1) {
-                        BP3.setVisibility(SET);
-                        BI3.setVisibility(SET);
-                        if(isManoModeActivated) {
-                            PM3.setVisibility(SET);
-                        }
-                        CH3.setVisibility(SET);
-                        PZ3.setVisibility(SET);
-                        BS3.setVisibility(SET);
-                    }
-                    if(input_method == 2){
-                        PB3.setVisibility(SET);
-                    }
+                    //Solo round for player 3: hide/show its input fields.
+                    togglePlayerFields(3);
                 }
             }
 
@@ -343,26 +334,8 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                     RB2.setChecked(false);
                 }
                 else{
-                    if(PN1.getVisibility()==View.VISIBLE){
-                        SET=View.INVISIBLE;
-                    }
-                    else{
-                        SET=View.VISIBLE;
-                    }
-                    PN1.setVisibility(SET);
-                    if(input_method == 1) {
-                        BP1.setVisibility(SET);
-                        BI1.setVisibility(SET);
-                        if(isManoModeActivated) {
-                            PM1.setVisibility(SET);
-                        }
-                        CH1.setVisibility(SET);
-                        PZ1.setVisibility(SET);
-                        BS1.setVisibility(SET);
-                    }
-                    if(input_method == 2){
-                        PB1.setVisibility(SET);
-                    }
+                    //Solo round for player 1: hide/show its input fields.
+                    togglePlayerFields(1);
                 }
             }
         });
@@ -376,26 +349,8 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                     RB3.setChecked(false);
                 }
                 else{
-                    if(PN2.getVisibility()==View.VISIBLE){
-                        SET=View.INVISIBLE;
-                    }
-                    else{
-                        SET=View.VISIBLE;
-                    }
-                    PN2.setVisibility(SET);
-                    if(input_method == 1) {
-                        BP2.setVisibility(SET);
-                        BI2.setVisibility(SET);
-                        if(isManoModeActivated) {
-                            PM2.setVisibility(SET);
-                        }
-                        CH2.setVisibility(SET);
-                        PZ2.setVisibility(SET);
-                        BS2.setVisibility(SET);
-                    }
-                    if(input_method == 2){
-                        PB2.setVisibility(SET);
-                    }
+                    //Solo round for player 2: hide/show its input fields.
+                    togglePlayerFields(2);
                 }
             }
         });
@@ -827,6 +782,10 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
             case R.id.action_dpp:
                 showDettPuntParz();
                 return true;
+            case R.id.action_dealer:
+                //Manually change the player dealing the cards
+                showDealerDialog();
+                return true;
             case R.id.action_advertise:
                 SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
                 Boolean isPro = sharedPref.getBoolean("pro_user", false) ;
@@ -981,6 +940,112 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
         }
     }
 
+    /**
+     * Shows/hides the input fields of the player involved in a "solo" round
+     * (toggled by the SOLO checkboxes). The fields are hidden while the
+     * checkbox is checked.
+     * @param player 1, 2 or 3: which player's fields to toggle.
+     */
+    private void togglePlayerFields(int player) {
+        EditText pn, bp, bi, bs, pm, pb;
+        CheckBox ch, pz;
+        switch (player) {
+            case 1:
+                pn = PN1; bp = BP1; bi = BI1; bs = BS1; pm = PM1; pb = PB1; ch = CH1; pz = PZ1; break;
+            case 2:
+                pn = PN2; bp = BP2; bi = BI2; bs = BS2; pm = PM2; pb = PB2; ch = CH2; pz = PZ2; break;
+            default:
+                pn = PN3; bp = BP3; bi = BI3; bs = BS3; pm = PM3; pb = PB3; ch = CH3; pz = PZ3; break;
+        }
+        SET = (pn.getVisibility() == View.VISIBLE) ? View.INVISIBLE : View.VISIBLE;
+        pn.setVisibility(SET);
+        if (input_method == 1) {
+            bp.setVisibility(SET);
+            bi.setVisibility(SET);
+            bs.setVisibility(SET);
+            ch.setVisibility(SET);
+            pz.setVisibility(SET);
+            if (isManoModeActivated) {
+                pm.setVisibility(SET);
+            }
+        }
+        if (input_method == 2) {
+            pb.setVisibility(SET);
+        }
+    }
+
+    /**
+     * @return true when the user hasn't inserted any score and hasn't ticked
+     * any checkbox: adding points in this state would only add 0 to everyone.
+     */
+    private boolean allInputsEmpty() {
+        return BP1.getText().toString().isEmpty() && BI1.getText().toString().isEmpty()
+                && BS1.getText().toString().isEmpty() && PN1.getText().toString().isEmpty()
+                && PM1.getText().toString().isEmpty() && PB1.getText().toString().isEmpty()
+                && BP2.getText().toString().isEmpty() && BI2.getText().toString().isEmpty()
+                && BS2.getText().toString().isEmpty() && PN2.getText().toString().isEmpty()
+                && PM2.getText().toString().isEmpty() && PB2.getText().toString().isEmpty()
+                && BP3.getText().toString().isEmpty() && BI3.getText().toString().isEmpty()
+                && BS3.getText().toString().isEmpty() && PN3.getText().toString().isEmpty()
+                && PM3.getText().toString().isEmpty() && PB3.getText().toString().isEmpty()
+                && !CH1.isChecked() && !CH2.isChecked() && !CH3.isChecked()
+                && !PZ1.isChecked() && !PZ2.isChecked() && !PZ3.isChecked()
+                && !RB1.isChecked() && !RB2.isChecked() && !RB3.isChecked();
+    }
+
+    /**
+     * CUSTOM SCORING VALUES
+     * Reads a scoring value from the default SharedPreferences (Pro users can
+     * customize the points of each hand event in the settings), falling back
+     * to the classic value if the stored one is not a valid number.
+     */
+    private int getScoringValue(SharedPreferences sp, String key, int defaultValue) {
+        try {
+            return Integer.parseInt(sp.getString(key, Integer.toString(defaultValue)).trim());
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    /**
+     * DEALING PLAYER ICON
+     * Shows the "front hand" icon only next to the name of the player
+     * who is dealing the cards for the current turn.
+     */
+    private void updateDealerIcon() {
+        DEALER1.setVisibility(dealer == 0 ? View.VISIBLE : View.GONE);
+        DEALER2.setVisibility(dealer == 1 ? View.VISIBLE : View.GONE);
+        DEALER3.setVisibility(dealer == 2 ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * Manually change the dealing player from the options menu.
+     * The chosen player is highlighted in the single-choice list and
+     * the icon is updated (and persisted) immediately.
+     */
+    private void showDealerDialog() {
+        final String[] names = {
+                textNome1.getText().toString(),
+                textNome2.getText().toString(),
+                textNome3.getText().toString()
+        };
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getActivity());
+        builder.setTitle(getString(R.string.dealer_dialog_title))
+                .setSingleChoiceItems(names, dealer, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dealer = which;
+                        updateDealerIcon();
+                        saveEditedViews();
+                        dialog.dismiss();
+                        if (advertise != null && advertise.isRunning()) {
+                            advertise.update(getMatchState());
+                        }
+                    }
+                });
+        builder.show();
+    }
+
     private void saveEditedViews() {
         SharedPreferences sharedPref = getActivity().getSharedPreferences(TAG, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPref.edit();
@@ -1012,6 +1077,7 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
         editor.putBoolean("RB1",RB1.isChecked());
         editor.putBoolean("RB2",RB2.isChecked());
         editor.putBoolean("RB3",RB3.isChecked());
+        editor.putInt("dealer", dealer);
 
         editor.apply();
     }
@@ -1044,15 +1110,26 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
         PZ2.setChecked(sharedPref.getBoolean("PZ2", false));
         PZ3.setChecked(sharedPref.getBoolean("PZ3", false));
 
-        if(sharedPref.getBoolean("RB1", false)){
-            RB1.performClick();
+        //The SOLO checkboxes must be re-checked without toggling them: the
+        //fragment view state (auto-restored by FragmentManager before onStart)
+        //may already have re-checked them, and performClick() used to flip
+        //them back off, losing the checked state on rotation. Field visibility
+        //is not part of the view state, so it is re-applied when needed.
+        if(sharedPref.getBoolean("RB1", false) && PN3.getVisibility() == View.VISIBLE){
+            RB1.setChecked(true);
+            togglePlayerFields(3);
         }
-        if(sharedPref.getBoolean("RB2", false)){
-            RB2.performClick();
+        if(sharedPref.getBoolean("RB2", false) && PN1.getVisibility() == View.VISIBLE){
+            RB2.setChecked(true);
+            togglePlayerFields(1);
         }
-        if(sharedPref.getBoolean("RB3", false)){
-            RB3.performClick();
+        if(sharedPref.getBoolean("RB3", false) && PN2.getVisibility() == View.VISIBLE){
+            RB3.setChecked(true);
+            togglePlayerFields(2);
         }
+        //The dealing player must survive configuration changes too
+        dealer = sharedPref.getInt("dealer", 0);
+        updateDealerIcon();
     }
     
     //RIPRISTINO NOMI
@@ -1144,6 +1221,9 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
             PB3.setVisibility(View.VISIBLE);
         }
         win=false;
+        //A new game starts again with the first player dealing
+        dealer = 0;
+        updateDealerIcon();
         //salva tutto
         onSave();
         saveEditedViews();
@@ -1170,6 +1250,20 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
         try{
         boolean ciSonoErrori=checkErrors();
         if(ciSonoErrori==false){
+            //Adding with every field empty (and no checkbox ticked) would only
+            //add 0 to all players: skip it and let the user know instead.
+            if(allInputsEmpty()){
+                Snackbar.make(getView(), getString(R.string.add_point_empty), Snackbar.LENGTH_SHORT).show();
+                return;
+            }
+
+            //Custom scoring values (editable by Pro users in the settings)
+            SharedPreferences scorePref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
+            int ptsClean = getScoringValue(scorePref, "points_clean", 200);
+            int ptsSemi = getScoringValue(scorePref, "points_semi", 150);
+            int ptsDirty = getScoringValue(scorePref, "points_dirty", 100);
+            int ptsClosing = getScoringValue(scorePref, "points_closing", 100);
+            int ptsNoPots = getScoringValue(scorePref, "points_nopots", 100);
             if (RB1.isChecked()==false) {
                 if(BP3.getText().toString().matches("")){bp3=0;}
                 else{bp3 = Integer.parseInt(BP3.getText().toString());}
@@ -1227,21 +1321,21 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
             old_tot3 = tot3;
 
             if(RB1.isChecked()){
-                tot1=tot1+( ((bp1*200)+(bi1*100)+(bs1*150)+pn1+pb1)-pm1);
+                tot1=tot1+( ((bp1*ptsClean)+(bi1*ptsDirty)+(bs1*ptsSemi)+pn1+pb1)-pm1);
                 if (CH1.isChecked()) {
-                    tot1=tot1+100;
+                    tot1=tot1+ptsClosing;
                 }
                 if (PZ1.isChecked()) {
-                    tot1=tot1-100;
+                    tot1=tot1-ptsNoPots;
                 }
                 punti1.setText(Integer.toString(tot1));
 
-                tot=( ((bp2*200)+(bi2*100)+(bs2*150)+pn2+pb2)-pm2);
+                tot=( ((bp2*ptsClean)+(bi2*ptsDirty)+(bs2*ptsSemi)+pn2+pb2)-pm2);
                 if (CH2.isChecked()) {
-                    tot=tot+100;
+                    tot=tot+ptsClosing;
                 }
                 if (PZ2.isChecked()) {
-                    tot=tot-100;
+                    tot=tot-ptsNoPots;
                 }
                 tot2=tot2+(tot/2);
                 tot3=tot3+(tot/2);
@@ -1250,21 +1344,21 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
             }
 
             if(RB2.isChecked()){
-                tot2=tot2+( ((bp2*200)+(bi2*100)+(bs2*150)+pn2+pb2)-pm2);
+                tot2=tot2+( ((bp2*ptsClean)+(bi2*ptsDirty)+(bs2*ptsSemi)+pn2+pb2)-pm2);
                 if (CH2.isChecked()) {
-                    tot2=tot2+100;
+                    tot2=tot2+ptsClosing;
                 }
                 if (PZ2.isChecked()) {
-                    tot2=tot2-100;
+                    tot2=tot2-ptsNoPots;
                 }
                 punti2.setText(Integer.toString(tot2));
 
-                tot=( ((bp3*200)+(bi3*100)+(bs3*150)+pn3+pb3)-pm3);
+                tot=( ((bp3*ptsClean)+(bi3*ptsDirty)+(bs3*ptsSemi)+pn3+pb3)-pm3);
                 if (CH3.isChecked()) {
-                    tot=tot+100;
+                    tot=tot+ptsClosing;
                 }
                 if (PZ3.isChecked()) {
-                    tot=tot-100;
+                    tot=tot-ptsNoPots;
                 }
                 tot1=tot1+(tot/2);
                 tot3=tot3+(tot/2);
@@ -1273,21 +1367,21 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
             }
 
             if(RB3.isChecked()){
-                tot3=tot3+( ((bp3*200)+(bi3*100)+(bs3*150)+pn3+pb3)-pm3);
+                tot3=tot3+( ((bp3*ptsClean)+(bi3*ptsDirty)+(bs3*ptsSemi)+pn3+pb3)-pm3);
                 if (CH3.isChecked()) {
-                    tot3=tot3+100;
+                    tot3=tot3+ptsClosing;
                 }
                 if (PZ3.isChecked()) {
-                    tot3=tot3-100;
+                    tot3=tot3-ptsNoPots;
                 }
                 punti3.setText(Integer.toString(tot3));
 
-                tot=( ((bp1*200)+(bi1*100)+(bs1*150)+pn1+pb1)-pm1);
+                tot=( ((bp1*ptsClean)+(bi1*ptsDirty)+(bs1*ptsSemi)+pn1+pb1)-pm1);
                 if (CH1.isChecked()) {
-                    tot=tot+100;
+                    tot=tot+ptsClosing;
                 }
                 if (PZ1.isChecked()) {
-                    tot=tot-100;
+                    tot=tot-ptsNoPots;
                 }
                 tot1=tot1+(tot/2);
                 tot2=tot2+(tot/2);
@@ -1295,26 +1389,26 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 punti2.setText(Integer.toString(tot2));
             }
             if(RB1.isChecked()==false&&RB2.isChecked()==false&&RB3.isChecked()==false){
-                tot1=tot1+( ((bp1*200)+(bi1*100)+(bs1*150)+pn1+pb1)-pm1);
+                tot1=tot1+( ((bp1*ptsClean)+(bi1*ptsDirty)+(bs1*ptsSemi)+pn1+pb1)-pm1);
                 if (CH1.isChecked()) {
-                    tot1=tot1+100;
+                    tot1=tot1+ptsClosing;
                 }
                 if (PZ1.isChecked()) {
-                    tot1=tot1-100;
+                    tot1=tot1-ptsNoPots;
                 }
-                tot2=tot2+( ((bp2*200)+(bi2*100)+(bs2*150)+pn2+pb2)-pm2);
+                tot2=tot2+( ((bp2*ptsClean)+(bi2*ptsDirty)+(bs2*ptsSemi)+pn2+pb2)-pm2);
                 if (CH2.isChecked()) {
-                    tot2=tot2+100;
+                    tot2=tot2+ptsClosing;
                 }
                 if (PZ2.isChecked()) {
-                    tot2=tot2-100;
+                    tot2=tot2-ptsNoPots;
                 }
-                tot3=tot3+( ((bp3*200)+(bi3*100)+(bs3*150)+pn3+pb3)-pm3);
+                tot3=tot3+( ((bp3*ptsClean)+(bi3*ptsDirty)+(bs3*ptsSemi)+pn3+pb3)-pm3);
                 if (CH3.isChecked()) {
-                    tot3=tot3+100;
+                    tot3=tot3+ptsClosing;
                 }
                 if (PZ3.isChecked()) {
-                    tot3=tot3-100;
+                    tot3=tot3-ptsNoPots;
                 }
                 punti1.setText(Integer.toString(tot1));
                 punti2.setText(Integer.toString(tot2));
@@ -1504,6 +1598,10 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 AlertDialog dialog=builder.create();
                 dialog.show();
             }
+            //The deal passes to the next player after each completed turn
+            old_dealer = dealer;
+            dealer = (dealer + 1) % 3;
+            updateDealerIcon();
             //salva
             onSave();
             saveEditedViews();
@@ -1532,10 +1630,14 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
             tot1=old_tot1;
             tot2=old_tot2;
             tot3=old_tot3;
+            //Undo the dealer rotation as well
+            dealer = old_dealer;
+            updateDealerIcon();
             punti1.setText(Integer.toString(tot1));
             punti2.setText(Integer.toString(tot2));
             punti3.setText(Integer.toString(tot3));
             onSave();
+            saveEditedViews();
             //advertise
             if(advertise != null && advertise.isRunning()) {
                 log.d( "Advertising: " + getMatchState());

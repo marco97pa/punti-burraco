@@ -14,6 +14,10 @@
     <string name="action_set">Mudança nomes</string>
     <string name="action_share">Ação resultado</string>
     <string name="add_point">Pontos adicionado</string>
+    <string name="add_point_empty">Nenhum ponto inserido</string>
+    <string name="menu_dealer">Quem distribui</string>
+    <string name="dealer_dialog_title">Quem está distribuindo as cartas?</string>
+    <string name="dealer_icon_desc">Jogador que distribui</string>
     <string name="back_to_exit">Imprensa de novo para sair</string>
     <string name="change_name">Para alterar nomes, tocar nome</string>
     <string name="close">Perto</string>
@@ -39,6 +43,13 @@
     <string name="pozz">Não morto</string>
     <string name="reset">Novo jogo</string>
     <string name="setting_limite">Pontos de chegada</string>
+    <string name="setting_title_scoring">Pontuação</string>
+    <string name="setting_points_clean">Pontos buraco limpo</string>
+    <string name="setting_points_semi">Pontos buraco semilimpa</string>
+    <string name="setting_points_dirty">Pontos buraco sujo</string>
+    <string name="setting_points_closing">Pontos de fechamento</string>
+    <string name="setting_points_nopots">Penalidade sem poços</string>
+    <string name="setting_scoring_pro_d">Regras de pontuação personalizadas estão disponíveis com o PRO</string>
     <string name="setting_notte">Tema</string>
     <string name="setting_schermo">Modo Always-On</string>
     <string name="setting_notte_d">Ativa o tema escuro para salas escuras</string>

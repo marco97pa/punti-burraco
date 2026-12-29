@@ -27,14 +27,16 @@ import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.provider.MediaStore;
 import android.util.Log;
-import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewAnimationUtils;
+import android.view.VelocityTracker;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -60,6 +62,13 @@ private LinearLayout root;
 private BottomSheetBehavior bottomSheetBehavior;
 private ExtendedFloatingActionButton fab;
 private FirebaseAnalytics mFirebaseAnalytics;
+
+    // Backgrounds cycled through by swiping, in order.
+    private static final int[] BACKGROUND_DRAWABLES = {
+            R.drawable.gradient_1, R.drawable.gradient_2, R.drawable.gradient_3,
+            R.drawable.gradient_4, R.drawable.gradient_5, R.drawable.gradient_6 };
+    private float swipeStartX;
+    private VelocityTracker velocityTracker;
 
     @SuppressLint("SourceLockedOrientationActivity")
     @Override
@@ -141,33 +150,48 @@ private FirebaseAnalytics mFirebaseAnalytics;
 
         //Set background based on user selection
 
-        selection = 1;
+        selection = 0;
         changeBackground();
-        /* Handling swipes on rootView
-         * Change background of the story if BottomSheet is not open
+        /* Drag/swipe on rootView scrolls through the backgrounds the same way
+         * Instagram stories filters do: the card follows the finger while
+         * dragging and, on release, slides to the next/previous gradient (or
+         * snaps back). Background changes only when the BottomSheet is closed;
+         * touching while it is open just dismisses it.
          */
-        root.setOnTouchListener(new OnSwipeTouchListener(ShareResultActivity.this) {
+        root.setOnTouchListener(new View.OnTouchListener() {
             @Override
-            public void onTouchDown() {
-                if(bottomSheetBehavior.getState() != BottomSheetBehavior.STATE_HIDDEN) {
-                    //if is open, hide BottomSheet and show Fab button, but don't change background
-                    fab_show();
-                    bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
+            public boolean onTouch(View v, MotionEvent event) {
+                if (velocityTracker == null) {
+                    velocityTracker = VelocityTracker.obtain();
+                }
+                velocityTracker.addMovement(event);
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        velocityTracker.clear();
+                        swipeStartX = event.getRawX();
+                        if (bottomSheetBehavior.getState() != BottomSheetBehavior.STATE_HIDDEN) {
+                            //if is open, hide BottomSheet and show Fab button, but don't change background
+                            fab_show();
+                            bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HIDDEN);
+                            v.animate().cancel();
+                            v.setTranslationX(0f);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        if (bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_HIDDEN) {
+                            //The whole card pans with the finger (damped).
+                            v.setTranslationX((event.getRawX() - swipeStartX) * 0.6f);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        velocityTracker.computeCurrentVelocity(1000);
+                        settleBackgroundSwipe(v, event.getRawX() - swipeStartX, velocityTracker.getXVelocity());
+                        return true;
+                    default:
+                        return false;
                 }
             }
-
-            public void onSwipeRight() {
-                //if is closed than change background
-                selection--;
-                changeBackground();
-            }
-
-            public void onSwipeLeft() {
-                //if is closed than change background
-                selection++;
-                changeBackground();
-            }
-
         });
 
         //Set Facebook and Instagram text
@@ -250,20 +274,46 @@ private FirebaseAnalytics mFirebaseAnalytics;
     }
 
     public void changeBackground(){
-        switch (selection){
-            case 0:
-                selection = 6;
-                root.setBackgroundResource(R.drawable.gradient_6); break;
-            case 1: root.setBackgroundResource(R.drawable.gradient_1); break;
-            case 2: root.setBackgroundResource(R.drawable.gradient_2); break;
-            case 3: root.setBackgroundResource(R.drawable.gradient_3); break;
-            case 4: root.setBackgroundResource(R.drawable.gradient_4); break;
-            case 5: root.setBackgroundResource(R.drawable.gradient_5); break;
-            case 6: root.setBackgroundResource(R.drawable.gradient_6); break;
-            default:
-                selection = 1;
-                root.setBackgroundResource(R.drawable.gradient_1); break;
+        root.setBackgroundResource(BACKGROUND_DRAWABLES[selection]);
+    }
+
+    /**
+     * Instagram-stories-like settle animation: when the drag was long or fast
+     * enough, the card slides out in the swipe direction and the next/previous
+     * gradient slides back in; otherwise it snaps back to its resting place.
+     */
+    private void settleBackgroundSwipe(final View v, float dx, float velocityX) {
+        final float width = v.getWidth();
+        final float threshold = width / 4f;
+        final float velocityThreshold = 400f;
+        int direction = 0; // -1: swipe left -> next background; 1: swipe right -> previous
+        if (dx < -threshold || velocityX < -velocityThreshold) {
+            direction = -1;
+        } else if (dx > threshold || velocityX > velocityThreshold) {
+            direction = 1;
         }
+
+        v.animate().cancel();
+        if (direction == 0) {
+            //Not enough to change background: snap back.
+            v.animate().translationX(0f).setDuration(200).setInterpolator(new DecelerateInterpolator()).start();
+            return;
+        }
+        final int dir = direction;
+        final int target = (selection + (dir < 0 ? 1 : BACKGROUND_DRAWABLES.length - 1)) % BACKGROUND_DRAWABLES.length;
+        v.animate()
+                .translationX(-dir * width)
+                .setDuration(180)
+                .setInterpolator(new AccelerateInterpolator())
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        selection = target;
+                        changeBackground();
+                        v.setTranslationX(dir * width);
+                        v.animate().translationX(0f).setDuration(180).setInterpolator(new DecelerateInterpolator()).start();
+                    }
+                }).start();
     }
 
     public void shareOnOtherApps(){
@@ -468,77 +518,6 @@ private FirebaseAnalytics mFirebaseAnalytics;
         }
     }
 
-
-    public class OnSwipeTouchListener implements View.OnTouchListener {
-
-        private final GestureDetector gestureDetector;
-
-        public OnSwipeTouchListener (Context ctx){
-            gestureDetector = new GestureDetector(ctx, new GestureListener());
-        }
-
-        @Override
-        public boolean onTouch(View v, MotionEvent event) {
-            return gestureDetector.onTouchEvent(event);
-        }
-
-        private final class GestureListener extends GestureDetector.SimpleOnGestureListener {
-
-            private static final int SWIPE_THRESHOLD = 100;
-            private static final int SWIPE_VELOCITY_THRESHOLD = 100;
-
-            @Override
-            public boolean onDown(MotionEvent e) {
-                onTouchDown();
-                return true;
-            }
-
-            @Override
-            public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
-                boolean result = false;
-                try {
-                    float diffY = e2.getY() - e1.getY();
-                    float diffX = e2.getX() - e1.getX();
-                    if (Math.abs(diffX) > Math.abs(diffY)) {
-                        if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
-                            if (diffX > 0) {
-                                onSwipeRight();
-                            } else {
-                                onSwipeLeft();
-                            }
-                            result = true;
-                        }
-                    }
-                    else if (Math.abs(diffY) > SWIPE_THRESHOLD && Math.abs(velocityY) > SWIPE_VELOCITY_THRESHOLD) {
-                        if (diffY > 0) {
-                            onSwipeBottom();
-                        } else {
-                            onSwipeTop();
-                        }
-                        result = true;
-                    }
-                } catch (Exception exception) {
-                    exception.printStackTrace();
-                }
-                return result;
-            }
-        }
-
-        public void onSwipeRight() {
-        }
-
-        public void onSwipeLeft() {
-        }
-
-        public void onSwipeTop() {
-        }
-
-        public void onSwipeBottom() {
-        }
-
-        public void onTouchDown(){
-        }
-    }
 
     /**
      * Helper to listen for insets on any view and invoke a callback
