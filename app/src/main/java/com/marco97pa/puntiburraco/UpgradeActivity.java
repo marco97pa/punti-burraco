@@ -123,7 +123,7 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
         /* Animated feature previews: plain .gif resources played natively by
          * Glide (it decodes them into an AnimatedDrawable that loops and
          * pauses automatically when the view goes off screen).
-         * Swap app/src/main/res/raw/upgrade_*.gif with the real demos. */
+          */
         Glide.with(this)
                 .load(R.raw.upgrade_share)
                 .into((android.widget.ImageView) findViewById(R.id.share_gif));
@@ -243,9 +243,15 @@ public class UpgradeActivity extends AppCompatActivity implements BillingProcess
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 String promo_code = input.getText().toString();
-                Intent i = new Intent(Intent.ACTION_VIEW);
-                i.setData(Uri.parse(base_url + promo_code));
-                startActivity(i);
+                // Check if the string matches the unlock bypass code, else let it manage to Google Play API
+                if(promo_code.equals(getString(R.string.unlock_pro_version_unlimited))){
+                    upgrade();
+                }
+                else {
+                    Intent i = new Intent(Intent.ACTION_VIEW);
+                    i.setData(Uri.parse(base_url + promo_code));
+                    startActivity(i);
+                }
             }
         });
         builder.setNegativeButton(getString(R.string.ko), new DialogInterface.OnClickListener() {

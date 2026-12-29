@@ -28,12 +28,13 @@
             android:id="@+id/upgrade_intro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/activity_vertical_margin"
             android:text="@string/upgrade_intro"
             android:textAppearance="?attr/textAppearanceBody1" />
 
         <!-- Share Your Game: header + GIF + description -->
         <TextView
-            style="@style/Widget.App.UpgradeHeader"
+            style="@style/Widget.App.UpgradeHeader.Emphasis"
             android:text="@string/upgrade_share_header" />
 
         <ImageView
@@ -54,7 +55,7 @@
 
         <!-- Custom Scoring Points: header + GIF + description -->
         <TextView
-            style="@style/Widget.App.UpgradeHeader"
+            style="@style/Widget.App.UpgradeHeader.Emphasis"
             android:text="@string/upgrade_scoring_header" />
 
         <ImageView
@@ -75,7 +76,7 @@
 
         <!-- No Ads -->
         <TextView
-            style="@style/Widget.App.UpgradeHeader"
+            style="@style/Widget.App.UpgradeHeader.Emphasis"
             android:text="@string/upgrade_noads_header" />
 
         <TextView
@@ -84,7 +85,7 @@
 
         <!-- Much More to Come -->
         <TextView
-            style="@style/Widget.App.UpgradeHeader"
+            style="@style/Widget.App.UpgradeHeader.Emphasis"
             android:text="@string/upgrade_more_header" />
 
         <TextView

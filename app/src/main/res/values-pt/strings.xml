@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="delete_last_hand_message">A última jogada será excluída e a pontuação voltará à anterior.</string>
     <string name="app_name">Pontos Buraco</string>
     <string name="SuggBI">Canastra suja</string>
     <string name="SuggBP">Canastra limpa</string>
@@ -44,9 +45,9 @@
     <string name="reset">Novo jogo</string>
     <string name="setting_limite">Pontos de chegada</string>
     <string name="setting_title_scoring">Pontuação</string>
-    <string name="setting_points_clean">Pontos buraco limpo</string>
-    <string name="setting_points_semi">Pontos buraco semilimpa</string>
-    <string name="setting_points_dirty">Pontos buraco sujo</string>
+    <string name="setting_points_clean">Pontos canastra limpo</string>
+    <string name="setting_points_semi">Pontos canastra semilimpa</string>
+    <string name="setting_points_dirty">Pontos canastra sujo</string>
     <string name="setting_points_closing">Pontos de fechamento</string>
     <string name="setting_points_nopots">Penalidade sem poços</string>
     <string name="setting_scoring_pro_d">Regras de pontuação personalizadas estão disponíveis com o PRO</string>
@@ -145,9 +146,13 @@
     <string name="stop">Parar de hospedar esta partida</string>
     <string name="host_or_join">Qualquer pessoa pode participar de uma partida de outro jogador, mas apenas um usuário PRO pode hospedar uma partida</string>
     <string name="how_to_upgrade">Para hospedar uma partida e outros recursos interessantes, você pode atualizar para a versão PRO usando o botão abaixo</string>
+    <string name="nearby_radio_off_title">O Wi-Fi ou o Bluetooth estão desativados.</string>
+    <string name="nearby_radio_off_msg">É necessário usar Wi-Fi ou Bluetooth para se conectar a outros jogadores.</string>
+    <string name="nearby_no_bluetooth_hw">Dispositivo não suportado: Bluetooth não disponível</string>
+    <string name="open_settings">Abrir configurações</string>
     <string name="upgrade">Troque para PRO</string>
-    <string name="upgrade_intro">Bem-vindo ao <b>@string/app_name PRO</b>! Atualizar para a versão PRO é uma compra única que custa o preço de um café e desbloqueia tudo o que você vê abaixo. O melhor de tudo: você apoia diretamente o desenvolvimento deste app, feito com paixão por <b>um único desenvolvedor independente</b> — sem empresas, sem grandes equipes, apenas uma pessoa dedicada a oferecer a melhor experiência de placar de Buraco.</string>
-    <string name="upgrade_share_header">Compartilhe Sua Partida com Amigos por Perto</string>
+    <string name="upgrade_intro">Atualizar para a versão PRO é uma compra única que custa o preço de um café e desbloqueia tudo o que você vê abaixo. O melhor de tudo: você apoia diretamente o desenvolvimento deste app, feito com paixão por <b>um único desenvolvedor independente</b> — sem empresas, sem grandes equipes, apenas uma pessoa dedicada a oferecer a melhor experiência de placar de Buraco.</string>
+    <string name="upgrade_share_header">Compartilhe sua partida com amigos por perto</string>
     <string name="upgrade_share_desc">Joguem juntos e vejam os resultados em dispositivos diferentes — chegado o fim de passar o celular de mão em mão! Compartilhe sua partida com amigos num raio de 10 metros, <b>mesmo sem conexão com a Internet</b>, para não gastar seus dados. Seus amigos <b>não precisam</b> da versão PRO para jogar com você: podem participar das suas partidas mesmo usando a versão gratuita.</string>
     <string name="upgrade_scoring_header">Pontuação Personalizada</string>
     <string name="upgrade_scoring_desc">Faça do jogo o seu: nas Configurações você pode editar todos os valores de pontuação (seqüências, fechamento, penalidades…) para adaptá-los às regras da sua mesa.</string>
@@ -180,4 +185,6 @@
     <string name="denied_perm_wifi">Permission denied to find nearby devices using WiFi/Bluetooth</string>
     <string name="setting_version_os">Operating System Version</string>
     <string name="setting_version_sdk">App Target Version</string>
+    <string name="hand_number">%1$dª mano</string>
+    <string name="delete_last_hand">Excluir o último</string>
 </resources>

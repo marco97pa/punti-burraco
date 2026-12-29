@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <string name="delete_last_hand">Eliminar última mano</string>
+    <string name="delete_last_hand_message">La última mano será eliminada y los puntos volverán a ser los anteriores.</string>
     <string name="app_name">Puntos de Buraco</string>
 
     <!-- Side Menu -->
@@ -51,9 +53,9 @@
     <string name="setting_schermo_d">Lea y actualice sus puntuaciones cómodamente y sin interrupción</string>
     <string name="setting_limite">Establecer puntaje final</string>
     <string name="setting_title_scoring">Puntuación</string>
-    <string name="setting_points_clean">Puntos burraco limpio</string>
-    <string name="setting_points_semi">Puntos burraco semilimpio</string>
-    <string name="setting_points_dirty">Puntos burraco sucio</string>
+    <string name="setting_points_clean">Puntos Canastas limpio</string>
+    <string name="setting_points_semi">Puntos Canastas semilimpio</string>
+    <string name="setting_points_dirty">Puntos Canastas sucio</string>
     <string name="setting_points_closing">Puntos de cierre</string>
     <string name="setting_points_nopots">Penalización sin pozos</string>
     <string name="setting_scoring_pro_d">Las reglas de puntuación personalizadas están disponibles con PRO</string>
@@ -158,9 +160,10 @@
     <string name="stop">Deja de organizar el partido</string>
     <string name="host_or_join">Cualquiera puede unirse a una partida de otro jugador, pero solo un usuario PRO puede organizar una partida.</string>
     <string name="how_to_upgrade">Para organizar una partida y otras características interesantes, puedes actualizar a la versión PRO usando el botón a continuación</string>
+    <string name="open_settings">Abrir configuración</string>
     <string name="upgrade">Cambiar a PRO</string>
-    <string name="upgrade_intro">¡Bienvenido a <b>@string/app_name PRO</b>! Actualizar a la versión PRO es una única compra que cuesta el precio de un café y desbloquea todo lo que hay debajo. Lo mejor de todo: apoyas directamente el desarrollo de esta aplicación, hecha con cariño por <b>un único desarrollador independiente</b> — sin empresas, sin grandes equipos, solo una persona dedicada a darte la mejor experiencia de marcador de Buraco.</string>
-    <string name="upgrade_share_header">Comparte tu Partida con Amigos Cercanos</string>
+    <string name="upgrade_intro">Actualizar a la versión PRO es una única compra que cuesta el precio de un café y desbloquea todo lo que hay debajo. Lo mejor de todo: apoyas directamente el desarrollo de esta aplicación, hecha con cariño por <b>un único desarrollador independiente</b> — sin empresas, sin grandes equipos, solo una persona dedicada a darte la mejor experiencia de marcador de Buraco.</string>
+    <string name="upgrade_share_header">Comparte tu partida con amigos cercanos</string>
     <string name="upgrade_share_desc">Jueguen juntos y vean los resultados en dispositivos distintos — ¡se acabó pasar el teléfono de mano en mano! Comparte tu partida con amigos en un radio de 10 metros, <b>incluso sin conexión a Internet</b>, así tu plan de datos se queda tranquilo. Tus amigos <b>no necesitan</b> la versión PRO para jugar contigo: pueden unirse a tus partidas con la versión gratuita.</string>
     <string name="upgrade_scoring_header">Puntuación Personalizada</string>
     <string name="upgrade_scoring_desc">Haz el juego tuyo: en Ajustes puedes editar todos los valores de puntuación (escaleras, cierre, penalizaciones…) para adaptarlos a las reglas de tu mesa.</string>
@@ -193,6 +196,10 @@
     <string name="denied_perm_wifi">Permission denied to find nearby devices using WiFi/Bluetooth</string>
     <string name="setting_version_os">Operating System Version</string>
     <string name="setting_version_sdk">App Target Version</string>
+    <string name="nearby_radio_off_title">El wifi o el bluetooth están desactivados.</string>
+    <string name="nearby_radio_off_msg">Se necesita wifi o bluetooth para conectar con otros jugadores.</string>
+    <string name="nearby_no_bluetooth_hw">Dispositivo no compatible: Bluetooth no disponible</string>
+    <string name="hand_number">%1$dª mano</string>
 
 
 </resources>
