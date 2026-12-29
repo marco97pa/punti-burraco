@@ -512,9 +512,17 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
                         if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                             //On Android 13 ask for Bluetooth & WiFi permissions
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                requestPermissions(
-                                        new String[]{Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.NEARBY_WIFI_DEVICES },
-                                        LOCATION_PERMISSION_NEARBY);
+                                String[] perms = new String[]{Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.NEARBY_WIFI_DEVICES};
+                                // Android 17 (API 37): LAN access is blocked by default for apps targeting 37+,
+                                // so ACCESS_LOCAL_NETWORK must be declared and requested at runtime (Nearby Connections
+                                // otherwise fails with ApiException 8: INTERNAL_ERROR on advertise.start()).
+                                if (Build.VERSION.SDK_INT >= 37) {
+                                    String[] permsWithLocalNetwork = new String[perms.length + 1];
+                                    System.arraycopy(perms, 0, permsWithLocalNetwork, 0, perms.length);
+                                    permsWithLocalNetwork[perms.length] = "android.permission.ACCESS_LOCAL_NETWORK";
+                                    perms = permsWithLocalNetwork;
+                                }
+                                requestPermissions(perms, LOCATION_PERMISSION_NEARBY);
                             }
                             else{
                                 //On Android 12 ask for Bluetooth & Location permission (WiFi scan still needs location up to API 32)
@@ -1193,7 +1201,16 @@ public class QuadFragment extends Fragment implements BottomSheetFragment.HandHi
             case LOCATION_PERMISSION_NEARBY:
             {
                 // If request is cancelled, the result arrays are empty.
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Check ALL results: advertise must not start unless every requested permission
+                // (including ACCESS_LOCAL_NETWORK on Android 17) was granted.
+                boolean allGranted = grantResults.length > 0;
+                for (int result : grantResults) {
+                    if (result != PackageManager.PERMISSION_GRANTED) {
+                        allGranted = false;
+                        break;
+                    }
+                }
+                if (allGranted) {
 
                     // permission was granted, yay!
                     advertise = new NearbyAdvertise(getContext(), getMatchState());
