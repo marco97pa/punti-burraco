@@ -56,7 +56,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.LinearInterpolator;
 import android.view.inputmethod.InputMethodManager;
-import android.webkit.WebView;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -137,7 +136,6 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
     public int old_tot2;
     public int old_tot3;
 
-    String bgColor, txtColor, colors;
     boolean bypass = false;
     Boolean isManoModeActivated;
     MediaPlayer sound;
@@ -237,11 +235,6 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                         log.d("PhotoPicker - No media selected");
                     }
                 });
-
-        //get Actual Theme Colors
-        bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(),R.color.md_surface_container)));
-        txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(),R.color.md_on_surface)));
-        colors = "<html><body bgcolor='"+ bgColor +"' style='color: " + txtColor + "'>";
 
         /**
          * PUNTI DIRETTI e PUNTI IN MANO NASCOSTI
@@ -1521,8 +1514,8 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 if(soundActive) {
                     sound.start();
                 }
-                WebView webview = generateWebView();
-                builder.setView(webview);
+                View handDetailsView = generateHandDetailsView();
+                builder.setView(handDetailsView);
                 builder.setPositiveButton(getString(R.string.close), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         dialog.dismiss();
@@ -1557,8 +1550,8 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 if(soundActive) {
                     sound.start();
                 }
-                WebView webview = generateWebView();
-                builder.setView(webview);
+                View handDetailsView = generateHandDetailsView();
+                builder.setView(handDetailsView);
                 builder.setPositiveButton(getString(R.string.close), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         dialog.dismiss();
@@ -1595,8 +1588,8 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 if(soundActive) {
                     sound.start();
                 }
-                WebView webview = generateWebView();
-                builder.setView(webview);
+                View handDetailsView = generateHandDetailsView();
+                builder.setView(handDetailsView);
                 builder.setPositiveButton(getString(R.string.close), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         dialog.dismiss();
@@ -1880,7 +1873,7 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
 
             ScoreDB db = new ScoreDB(getActivity());
             db.open();
-            long id = db.insertScore(player1, player2, player3, point1, point2, point3, date, generateHandsDetail());
+            long id = db.insertScore(player1, player2, player3, point1, point2, point3, date, getActivity().getPreferences(Context.MODE_PRIVATE).getString("dpp3", ""));
             db.close();
             }
         });
@@ -1962,20 +1955,17 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
 
     }
 
-    public WebView generateWebView(){
-        WebView webview = new WebView(getActivity());
-        String data = generateHandsDetail();
-        webview.loadDataWithBaseURL(null,colors + data, "text/html; charset=UTF-8", null, null);
-        return webview;
-    }
-
-    public String generateHandsDetail(){
-        SharedPreferences sharedPref =  getActivity().getPreferences(Context.MODE_PRIVATE);
+    /**
+     * Builds the Material3 hand-details view shown inside the winner dialog:
+     * one card per hand played so far. No HTML/WebView involved anymore.
+     */
+    public View generateHandDetailsView(){
+        SharedPreferences sharedPref = getActivity().getPreferences(Context.MODE_PRIVATE);
         ArrayList<String> players = new ArrayList<>();
         players.add(textNome1.getText().toString());
         players.add(textNome2.getText().toString());
         players.add(textNome3.getText().toString());
-        return HandHistory.asHtml(players, sharedPref.getString("dpp3", ""));
+        return HandDetails.createDialogView(getActivity(), sharedPref.getString("dpp3", ""), players);
     }
 
     @Override

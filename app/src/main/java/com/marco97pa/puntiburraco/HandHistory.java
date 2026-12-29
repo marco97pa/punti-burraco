@@ -58,20 +58,6 @@ public final class HandHistory {
         return rows.toString();
     }
 
-    public static String asHtml(List<String> playerNames, String value) {
-        StringBuilder html = new StringBuilder("<table><tr>");
-        for (String playerName : playerNames) {
-            html.append("<th>").append(playerName).append("</th>");
-        }
-        html.append("</tr>");
-        for (Entry entry : parse(value)) {
-            html.append("<tr>");
-            for (int total : entry.getTotals()) html.append("<td>").append(total).append("</td>");
-            html.append("</tr>");
-        }
-        return html.append("</table></body></html>").toString();
-    }
-
     public static final class Entry {
         private final List<Integer> totals;
 

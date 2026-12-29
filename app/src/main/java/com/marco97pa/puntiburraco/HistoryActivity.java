@@ -13,7 +13,6 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import androidx.core.content.ContextCompat;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 
@@ -30,8 +29,6 @@ import androidx.appcompat.widget.Toolbar;
 import com.marco97pa.puntiburraco.ui.EdgeToEdgeUi;
 import android.view.View;
 import android.view.ViewGroup;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.Toast;
@@ -98,22 +95,24 @@ public class HistoryActivity extends AppCompatActivity {
                 });
                 mBottomSheetDialog.show();
 
-                //Setting details
+                //Setting details: Material3 cards instead of the old HTML WebView.
+                //Legacy entries (HTML saved by older versions) have no structured
+                //history: for them the details section is simply hidden.
                 Score clicked = scoreList.get(position);
-                WebView webview = (WebView) sheetView.findViewById(R.id.score_details);
-                View separator = (View) sheetView.findViewById(R.id.separator);
-                setWebView(webview, separator, clicked.getDetails());
-
-                //Set BottomSheet to be EXPANDED
-                webview.setWebViewClient(new WebViewClient() {
-                    public void onPageFinished(WebView view, String url) {
-                        FrameLayout bottomSheet = (FrameLayout) mBottomSheetDialog.findViewById(R.id.design_bottom_sheet);
-                        CoordinatorLayout coordinatorLayout = (CoordinatorLayout) bottomSheet.getParent();
-                        BottomSheetBehavior bottomSheetBehavior = BottomSheetBehavior.from(bottomSheet);
-                        bottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
-                        coordinatorLayout.getParent().requestLayout();
-                    }
-                });
+                View detailsSection = sheetView.findViewById(R.id.score_details_section);
+                List<HandHistory.Entry> entries = HandHistory.parse(clicked.getDetails());
+                if (entries.isEmpty()) {
+                    detailsSection.setVisibility(View.GONE);
+                } else {
+                    List<String> players = new ArrayList<>();
+                    players.add(clicked.getPlayer1());
+                    players.add(clicked.getPlayer2());
+                    if (clicked.getPoint3() != -1) players.add(clicked.getPlayer3());
+                    RecyclerView detailsList = (RecyclerView) sheetView.findViewById(R.id.score_details_list);
+                    HandDetails.bind(detailsList, clicked.getDetails(), players);
+                    HandDetails.capHeight(detailsList,
+                            (int) (getResources().getDisplayMetrics().heightPixels * 0.45));
+                }
 
                 //OnClickListeners
                 LinearLayout share = (LinearLayout) sheetView.findViewById(R.id.fragment_history_bottom_sheet_edit);
@@ -201,22 +200,4 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
 
-    public void setWebView(WebView webview, View separator, String details) {
-        if (details != null){
-            //if the saved score has details available then display them setting the webview
-            //get Actual Theme Colors
-            String bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(this, R.color.md_surface_container)));
-            String txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(this, R.color.md_on_surface)));
-            //Create header with colors
-            String colors = "<html><body bgcolor=\"" + bgColor + "\" style=\"color: " + txtColor + "\">";
-            String title = "<h3>" + getString(R.string.action_dpp) + "</h3>";
-            //Load webview
-            webview.loadDataWithBaseURL(null,colors + title + details, "text/html; charset=UTF-8", null, null);
-        }
-        else{
-            //if details are not available then hide the webview and its separator (from other actions in the menu)
-            webview.setVisibility(View.GONE);
-            separator.setVisibility(View.GONE);
-        }
-    }
 }

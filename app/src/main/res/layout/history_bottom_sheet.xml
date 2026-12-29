@@ -1,66 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout app:layout_behavior="android.support.design.widget.BottomSheetBehavior"
+<!-- Material3 history bottom sheet: the old HTML table inside a WebView is
+     now a list of Material3 cards (bound by HandDetails.bind). The row ids
+     fragment_history_bottom_sheet_edit / _delete are kept because
+     HistoryActivity still wires share/delete on them. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fragment_history_menu_bottom"
     android:layout_width="match_parent"
-    android:layout_height="180dp"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorSurface"
     android:orientation="vertical"
-    android:background="@color/dialogBackground"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <WebView
-        android:id="@+id/score_details"
+    android:paddingBottom="8dp">
+
+    <!-- Details section: hidden by HistoryActivity when the saved score has
+         no structured history (e.g. legacy HTML entries). -->
+    <LinearLayout
+        android:id="@+id/score_details_section"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-    </WebView>
-    <View
-        android:id="@+id/separator"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_horizontal"
+            android:text="@string/action_dpp"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurface" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/score_details_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+    </LinearLayout>
+
+    <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#cfd8dc"/>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:dividerColor="?attr/colorOutlineVariant" />
+
     <LinearLayout
         android:id="@+id/fragment_history_bottom_sheet_edit"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="56dp"
         android:clickable="true"
         android:focusable="true"
-        android:orientation="horizontal"
         android:foreground="?android:attr/selectableItemBackground"
-        android:padding="16dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
+
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            app:srcCompat="@drawable/ic_share_gray_24dp"
-            />
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            app:tint="?attr/colorOnSurfaceVariant"
+            app:srcCompat="@drawable/ic_share_gray_24dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginLeft="16dp"
+            android:layout_marginStart="24dp"
             android:text="@string/dialog_share"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="?attr/colorOnSurface" />
     </LinearLayout>
+
     <LinearLayout
         android:id="@+id/fragment_history_bottom_sheet_delete"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="56dp"
         android:clickable="true"
         android:focusable="true"
-        android:orientation="horizontal"
         android:foreground="?android:attr/selectableItemBackground"
-        android:padding="16dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
+
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            app:srcCompat="@drawable/ic_delete_gray_24dp"
-            />
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            app:tint="?attr/colorError"
+            app:srcCompat="@drawable/ic_delete_gray_24dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginLeft="16dp"
+            android:layout_marginStart="24dp"
             android:text="@string/dialog_delete"
-            android:textColor="?attr/colorOnSurface" />
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorError" />
     </LinearLayout>
 </LinearLayout>

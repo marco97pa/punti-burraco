@@ -51,7 +51,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.LinearInterpolator;
 import android.view.inputmethod.InputMethodManager;
-import android.webkit.WebView;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -133,8 +132,6 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
     //Old totals are variable used to revert point changes
     public int old_tot1;
     public int old_tot2;
-    //colors for alerts
-    String bgColor, txtColor, colors;
     boolean bypass = false;
     MediaPlayer sound;
     private FirebaseAnalytics mFirebaseAnalytics;
@@ -219,11 +216,6 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                         log.d("PhotoPicker - No media selected");
                     }
                 });
-
-        //get Actual Theme Colors
-        bgColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(), R.color.md_surface_container)));
-        txtColor = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(getActivity(), R.color.md_on_surface)));
-        colors = "<html><body bgcolor='"+ bgColor +"' style='color: " + txtColor + "'>";
 
         //Invoking method to recover the state of an interrupted game
         Restore();
@@ -1151,8 +1143,8 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                             sound.start();
                         }
                         //If player1 wins, a dialog will be displayed
-                        WebView webview = generateWebView();
-                        builder.setView(webview);
+                        View handDetailsView = generateHandDetailsView();
+                        builder.setView(handDetailsView);
                         builder.setPositiveButton(getString(R.string.close), new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
                                 dialog.dismiss();
@@ -1186,8 +1178,8 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                             sound.start();
                         }
                         //If player1 wins, a dialog will be displayed
-                        WebView webview = generateWebView();
-                        builder.setView(webview);
+                        View handDetailsView = generateHandDetailsView();
+                        builder.setView(handDetailsView);
                         builder.setPositiveButton(getString(R.string.close), new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
                                 dialog.dismiss();
@@ -1453,7 +1445,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
 
                 ScoreDB db = new ScoreDB(getActivity());
                 db.open();
-                long id = db.insertScore(player1, player2, point1, point2, date, generateHandsDetail());
+                long id = db.insertScore(player1, player2, point1, point2, date, getActivity().getPreferences(Context.MODE_PRIVATE).getString("dpp", ""));
                 db.close();
             }
         });
@@ -1551,19 +1543,16 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
 
     }
 
-    public WebView generateWebView(){
-        WebView webview = new WebView(getActivity());
-        String data = generateHandsDetail();
-        webview.loadDataWithBaseURL(null, colors + data, "text/html; charset=UTF-8", null, null);
-        return webview;
-    }
-
-    public String generateHandsDetail(){
-        SharedPreferences sharedPref =  getActivity().getPreferences(Context.MODE_PRIVATE);
+    /**
+     * Builds the Material3 hand-details view shown inside the winner dialog:
+     * one card per hand played so far. No HTML/WebView involved anymore.
+     */
+    public View generateHandDetailsView(){
+        SharedPreferences sharedPref = getActivity().getPreferences(Context.MODE_PRIVATE);
         ArrayList<String> players = new ArrayList<>();
         players.add(textNome1.getText().toString());
         players.add(textNome2.getText().toString());
-        return HandHistory.asHtml(players, sharedPref.getString("dpp", ""));
+        return HandDetails.createDialogView(getActivity(), sharedPref.getString("dpp", ""), players);
     }
 
     @Override
