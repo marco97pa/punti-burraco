@@ -298,23 +298,23 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                 popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
                     @Override
                     public boolean onMenuItemClick(MenuItem item) {
-                        switch (item.getItemId()) {
-                            case R.id.removeText:
-                                textNome1.setText(getString(R.string.gioc_1));
-                                onSave();
-                                //advertise
-                                if(advertise != null && advertise.isRunning()) {
-                                    log.d( "Advertising: " + getMatchState());
-                                    advertise.update(getMatchState());
-                                }
-                                return true;
-                            case R.id.removeImage:
-                                File file1 = new File(getActivity().getFilesDir(), "img_m2_1.jpg");
-                                file1.delete();
-                                IMG1.setImageResource(R.drawable.circle_placeholder);
-                                return true;
-                            default:
-                                return false;
+                        int id = item.getItemId();
+                        if (id == R.id.removeText) {
+                            textNome1.setText(getString(R.string.gioc_1));
+                            onSave();
+                            //advertise
+                            if(advertise != null && advertise.isRunning()) {
+                                log.d( "Advertising: " + getMatchState());
+                                advertise.update(getMatchState());
+                            }
+                            return true;
+                        } else if (id == R.id.removeImage) {
+                            File file1 = new File(getActivity().getFilesDir(), "img_m2_1.jpg");
+                            file1.delete();
+                            IMG1.setImageResource(R.drawable.circle_placeholder);
+                            return true;
+                        } else {
+                            return false;
                         }
                     }
                 });
@@ -379,23 +379,23 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                 popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
                     @Override
                     public boolean onMenuItemClick(MenuItem item) {
-                        switch (item.getItemId()) {
-                            case R.id.removeText:
-                                textNome2.setText(getString(R.string.gioc_2));
-                                onSave();
-                                //advertise
-                                if(advertise != null && advertise.isRunning()) {
-                                    log.d( "Advertising: " + getMatchState());
-                                    advertise.update(getMatchState());
-                                }
-                                return true;
-                            case R.id.removeImage:
-                                File file2 = new File(getActivity().getFilesDir(), "img_m2_2.jpg");
-                                file2.delete();
-                                IMG2.setImageResource(R.drawable.circle_placeholder);
-                                return true;
-                            default:
-                                return false;
+                        int id = item.getItemId();
+                        if (id == R.id.removeText) {
+                            textNome2.setText(getString(R.string.gioc_2));
+                            onSave();
+                            //advertise
+                            if(advertise != null && advertise.isRunning()) {
+                                log.d( "Advertising: " + getMatchState());
+                                advertise.update(getMatchState());
+                            }
+                            return true;
+                        } else if (id == R.id.removeImage) {
+                            File file2 = new File(getActivity().getFilesDir(), "img_m2_2.jpg");
+                            file2.delete();
+                            IMG2.setImageResource(R.drawable.circle_placeholder);
+                            return true;
+                        } else {
+                            return false;
                         }
                     }
                 });
@@ -556,8 +556,7 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
-        switch (item.getItemId()) {
-            case R.id.action_share:
+        if (id == R.id.action_share) {
                 /**
                  * SHARE SCREENSHOT OF THE SCORE
                  * It makes an instant screenshot of the whole app and send it to Android Share Intent
@@ -571,32 +570,32 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
                 openScreen();
                 return true;
 
-            case R.id.action_set:
+        } else if (id == R.id.action_set) {
                 //Shows an alert on how to change names
                 showNoticeDialog();
                 return true;
 
-            case R.id.action_reset:
+        } else if (id == R.id.action_reset) {
                 //Starts a new game
                 openReset();
                 return true;
 
-            case R.id.action_nomi:
+        } else if (id == R.id.action_nomi) {
                 //Sets default names and profile image for each player
                 openNomi();
                 return true;
 
-            case R.id.action_dpp:
+        } else if (id == R.id.action_dpp) {
                 //Shows "Hand details" dialog
                 showDettPuntParz();
                 return true;
 
-            case R.id.action_dealer:
+        } else if (id == R.id.action_dealer) {
                 //Manually change the player dealing the cards
                 showDealerDialog();
                 return true;
 
-            case R.id.action_advertise:
+        } else if (id == R.id.action_advertise) {
                 SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
                 Boolean isPro = sharedPref.getBoolean("pro_user", false) ;
                 if(isPro) {
@@ -672,8 +671,9 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
 
                 return true;
 
-            default:
-                return super.onOptionsItemSelected(item);}
+        } else {
+                return super.onOptionsItemSelected(item);
+        }
     }
 
     @Override

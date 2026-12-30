@@ -1,3 +1,10 @@
+### 14.0.1
+
+* Hot fix to layout issues on low dpi screens
+* Added minify with R8 for better performance and reduced app size
+
+
+
 ## 14.0.0
 
 * Dealing player has now an icon next to its name: you can change the dealer from the 3 dots menu

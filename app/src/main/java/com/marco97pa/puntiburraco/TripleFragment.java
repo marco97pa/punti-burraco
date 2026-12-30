@@ -429,23 +429,23 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
                     @Override
                     public boolean onMenuItemClick(MenuItem item) {
-                        switch (item.getItemId()) {
-                            case R.id.removeText:
-                                textNome1.setText(getString(R.string.g1));
-                                onSave();
-                                //advertise
-                                if(advertise != null && advertise.isRunning()) {
-                                    log.d( "Advertising: " + getMatchState());
-                                    advertise.update(getMatchState());
-                                }
-                                return true;
-                            case R.id.removeImage:
-                                File file1 = new File(getActivity().getFilesDir(), "img_m3_1.jpg");
-                                file1.delete();
-                                IMG1.setImageResource(R.drawable.circle_placeholder);
-                                return true;
-                            default:
-                                return false;
+                        int id = item.getItemId();
+                        if (id == R.id.removeText) {
+                            textNome1.setText(getString(R.string.g1));
+                            onSave();
+                            //advertise
+                            if(advertise != null && advertise.isRunning()) {
+                                log.d( "Advertising: " + getMatchState());
+                                advertise.update(getMatchState());
+                            }
+                            return true;
+                        } else if (id == R.id.removeImage) {
+                            File file1 = new File(getActivity().getFilesDir(), "img_m3_1.jpg");
+                            file1.delete();
+                            IMG1.setImageResource(R.drawable.circle_placeholder);
+                            return true;
+                        } else {
+                            return false;
                         }
                     }
                 });
@@ -510,23 +510,23 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
                     @Override
                     public boolean onMenuItemClick(MenuItem item) {
-                        switch (item.getItemId()) {
-                            case R.id.removeText:
-                                textNome2.setText(getString(R.string.g2));
-                                onSave();
-                                //advertise
-                                if(advertise != null && advertise.isRunning()) {
-                                    log.d( "Advertising: " + getMatchState());
-                                    advertise.update(getMatchState());
-                                }
-                                return true;
-                            case R.id.removeImage:
-                                File file2 = new File(getActivity().getFilesDir(), "img_m3_2.jpg");
-                                file2.delete();
-                                IMG2.setImageResource(R.drawable.circle_placeholder);
-                                return true;
-                            default:
-                                return false;
+                        int id = item.getItemId();
+                        if (id == R.id.removeText) {
+                            textNome2.setText(getString(R.string.g2));
+                            onSave();
+                            //advertise
+                            if(advertise != null && advertise.isRunning()) {
+                                log.d( "Advertising: " + getMatchState());
+                                advertise.update(getMatchState());
+                            }
+                            return true;
+                        } else if (id == R.id.removeImage) {
+                            File file2 = new File(getActivity().getFilesDir(), "img_m3_2.jpg");
+                            file2.delete();
+                            IMG2.setImageResource(R.drawable.circle_placeholder);
+                            return true;
+                        } else {
+                            return false;
                         }
                     }
                 });
@@ -591,23 +591,23 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
                     @Override
                     public boolean onMenuItemClick(MenuItem item) {
-                        switch (item.getItemId()) {
-                            case R.id.removeText:
-                                textNome3.setText(getString(R.string.g3));
-                                onSave();
-                                //advertise
-                                if(advertise != null && advertise.isRunning()) {
-                                    log.d( "Advertising: " + getMatchState());
-                                    advertise.update(getMatchState());
-                                }
-                                return true;
-                            case R.id.removeImage:
-                                File file3 = new File(getActivity().getFilesDir(), "img_m3_3.jpg");
-                                file3.delete();
-                                IMG3.setImageResource(R.drawable.circle_placeholder);
-                                return true;
-                            default:
-                                return false;
+                        int id = item.getItemId();
+                        if (id == R.id.removeText) {
+                            textNome3.setText(getString(R.string.g3));
+                            onSave();
+                            //advertise
+                            if(advertise != null && advertise.isRunning()) {
+                                log.d( "Advertising: " + getMatchState());
+                                advertise.update(getMatchState());
+                            }
+                            return true;
+                        } else if (id == R.id.removeImage) {
+                            File file3 = new File(getActivity().getFilesDir(), "img_m3_3.jpg");
+                            file3.delete();
+                            IMG3.setImageResource(R.drawable.circle_placeholder);
+                            return true;
+                        } else {
+                            return false;
                         }
                     }
                 });
@@ -752,8 +752,7 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
-        switch (item.getItemId()) {
-            case R.id.action_share:
+        if (id == R.id.action_share) {
                 //FIX CHIUDI TASTIERA
                 InputMethodManager inputMethodManager = (InputMethodManager)
                         getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -763,23 +762,23 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
                 openScreen();
                 return true;
 
-            case R.id.action_set:
+        } else if (id == R.id.action_set) {
                 showNoticeDialog();
                 return true;
-            case R.id.action_reset:
+        } else if (id == R.id.action_reset) {
                 openReset();
                 return true;
-            case R.id.action_nomi:
+        } else if (id == R.id.action_nomi) {
                 openNomi();
                 return true;
-            case R.id.action_dpp:
+        } else if (id == R.id.action_dpp) {
                 showDettPuntParz();
                 return true;
-            case R.id.action_dealer:
+        } else if (id == R.id.action_dealer) {
                 //Manually change the player dealing the cards
                 showDealerDialog();
                 return true;
-            case R.id.action_advertise:
+        } else if (id == R.id.action_advertise) {
                 SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
                 Boolean isPro = sharedPref.getBoolean("pro_user", false) ;
                 if(isPro) {
@@ -854,8 +853,9 @@ public class TripleFragment extends Fragment implements BottomSheetFragment.Hand
 
                 return true;
 
-            default:
-                return super.onOptionsItemSelected(item);}
+        } else {
+                return super.onOptionsItemSelected(item);
+        }
     }
     //Ripristino Save
     public void Restore(){
