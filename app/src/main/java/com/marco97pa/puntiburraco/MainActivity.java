@@ -1008,19 +1008,10 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     /* We override touchEvents so we can detect if the user touches the screen to reset screen brightness
      */
     @Override
-    public boolean onTouchEvent(MotionEvent event) {
-        if (event.getAction() == MotionEvent.ACTION_DOWN) {
-            userActivityReceiver.onReceive(this, null); // Simulate user activity
-        }
-        return super.onTouchEvent(event);
-    }
-
-    /* We override touchEvents of the whole activity
-     */
-    @Override
-    public boolean dispatchTouchEvent(MotionEvent ev){
-        if(userActivityReceiver != null){
-            userActivityReceiver.onReceive(this, null); // Simulate user activity
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (ev.getActionMasked() == MotionEvent.ACTION_DOWN
+                && userActivityReceiver != null) {
+            userActivityReceiver.onReceive(this, null);
         }
         return super.dispatchTouchEvent(ev);
     }
