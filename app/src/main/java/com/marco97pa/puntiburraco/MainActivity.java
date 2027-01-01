@@ -66,6 +66,9 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
 
 import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsAnimationCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -75,6 +78,7 @@ import androidx.emoji.text.FontRequestEmojiCompatConfig;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.WindowManager;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 
@@ -82,6 +86,7 @@ import android.widget.Toast;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.List;
 import java.util.Locale;
 
 import com.google.android.ump.ConsentForm;
@@ -241,6 +246,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 }
             }
         });
+        //Keep the FAB above the soft keyboard (edge-to-edge: IME insets are not applied automatically)
+        setupFabKeyboardHandling(fab);
 
         /* CREATING NAVIGATION DRAWER
          * Creating navigation drawer and setting its contents
@@ -578,6 +585,72 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 drawer.closeDrawer(GravityCompat.START);
         }
         return true;
+    }
+
+    /**
+     * Keeps the FAB above the soft keyboard.
+     *
+     * Before the Material3/edge-to-edge resyling the system resized the window when the
+     * IME opened, so the FAB automatically moved above the keyboard. With edge-to-edge
+     * enabled the window is no longer resized, so the IME insets must be handled manually.
+     *
+     * On API 30+ a WindowInsetsAnimation callback moves the FAB frame-by-frame, in perfect
+     * sync with the keyboard slide animation. On older devices (and as a fallback for the
+     * final position / configuration changes) a plain insets listener animates the FAB
+     * with a ViewPropertyAnimator instead.
+     */
+    private void setupFabKeyboardHandling(final FloatingActionButton fab) {
+        //Frame-accurate sync with the keyboard animation (API 30+ only)
+        ViewCompat.setWindowInsetsAnimationCallback(fab,
+                new WindowInsetsAnimationCompat.Callback(
+                        WindowInsetsAnimationCompat.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+                    @Override
+                    public @NonNull WindowInsetsCompat onProgress(@NonNull WindowInsetsCompat insets,
+                                                                 @NonNull List<WindowInsetsAnimationCompat> runningAnimations) {
+                        boolean imeRunning = false;
+                        for (WindowInsetsAnimationCompat animation : runningAnimations) {
+                            if ((animation.getTypeMask() & WindowInsetsCompat.Type.ime()) != 0) {
+                                imeRunning = true;
+                                break;
+                            }
+                        }
+                        if (imeRunning) {
+                            fab.setTranslationY(-fabKeyboardShift(insets));
+                        }
+                        return insets;
+                    }
+                });
+
+        //Final position whenever the insets change; also restores the correct position
+        //after configuration changes and covers API 24-29, where insets animations don't exist
+        ViewCompat.setOnApplyWindowInsetsListener(fab, (v, insets) -> {
+            final int shift = fabKeyboardShift(insets);
+            if (Build.VERSION.SDK_INT >= 30) {
+                //The animation callback above already keeps the FAB in sync frame-by-frame
+                v.setTranslationY(-shift);
+            } else {
+                v.animate().cancel();
+                v.animate()
+                        .translationY(-shift)
+                        .setDuration(200)
+                        .setInterpolator(new AccelerateDecelerateInterpolator())
+                        .start();
+            }
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(fab);
+    }
+
+    /**
+     * How far (in px) the FAB must be lifted so that it sits just above the IME.
+     * The root view (main_content) already pads for the navigation bar, so only the
+     * part of the IME that overlaps the FAB's resting position needs to be subtracted.
+     */
+    private int fabKeyboardShift(WindowInsetsCompat insets) {
+        int imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+        int safeBottom = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()).bottom;
+        return Math.max(0, imeBottom - safeBottom);
     }
 
     /**
