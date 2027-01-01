@@ -20,7 +20,10 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            
+            // Generate debug symbols for Google Play
+            ndk {
+                debugSymbolLevel 'SYMBOL_TABLE' // o 'FULL'
+            }
         }
     }
     compileOptions {
