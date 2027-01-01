@@ -29,6 +29,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.appcompat.app.AppCompatActivity;
+import com.marco97pa.puntiburraco.ui.EdgeToEdgeUi;
 import androidx.core.app.NavUtils;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -134,28 +135,13 @@ public class SettingActivity extends AppCompatActivity implements PreferenceFrag
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1. Opt into true edge-to-edge
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-
-        // 2. Make status & nav bars transparent
-        getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.TRANSPARENT);
-
-        // 3. Toggle icon color: true=dark icons, false=light icons
-        WindowInsetsControllerCompat controller =
-                new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
-
-        // Check if the current theme is a dark theme
-        int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        boolean isNightMode = nightModeFlags == Configuration.UI_MODE_NIGHT_YES;
-
-        if (isNightMode) {
-            // Dark theme: Use light status bar icons
-            controller.setAppearanceLightStatusBars(false);
-        } else {
-            // Light theme: Use dark status bar icons
-            controller.setAppearanceLightStatusBars(true);
-        }
+        // Edge-to-edge + correct icon contrast for BOTH system bars (status bar
+        // and navigation bar), mode-aware for light/dark theme. This replaces an
+        // ad-hoc block that only handled the status bar: without
+        // setAppearanceLightNavigationBars the theme's hardcoded
+        // windowLightNavigationBar=true kept SystemUI drawing a light (white)
+        // nav bar even in dark theme.
+        EdgeToEdgeUi.enable(this);
 
         // Get the root content view where the fragment will be placed
         // android.R.id.content is a FrameLayout that is the root of the content area.

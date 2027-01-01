@@ -1,3 +1,12 @@
+### 14.1.0
+
+* Improved layout of initial introduction to the app
+* You can now ignore the notification permission request (you will lose the ability to restore the game from notifications and share the match with the app in background)
+* Fixed an issue where the Add points button was hidden behind the keyboard
+* Fixed some bugs that caused app crashes in rare conditions
+
+### 
+
 ### 14.0.1
 
 * Hot fix to layout issues on low dpi screens

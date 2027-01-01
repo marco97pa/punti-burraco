@@ -22,10 +22,11 @@ An **open-source** Android Burraco scorekeeper with social functions, different 
 - Set name and profile image of the players
 - Set the close score, when the game ends (default: 2005)
 - Choose your preferred input method
+- Custom score system so you can play with your own rules
 - Ability to pause a game and continue later
 - Automatically counts the score, based on the number of run
 - History of your matches
-- Full Material Design
+- Material Design 3
 - Share your results on Facebook, Whatsapp, Instagram and other apps with an integrated "share as stories" editor
 - Invite other people near you to join your matches so anyone can see the game's score on his device
 - Night Theme
@@ -44,7 +45,7 @@ For more information on the evolution of the app, visit the full [**Changelog**]
 
 # Specs / Open-source libraries:
 
-- Compatible with **Android 4.1+** (minimum **SDK 16**)
+- Compatible with **Android 7.0+** (minimum **SDK 24**)
 - **Firebase** for analytics, performance, crash reporting and remote config
 - **Android X**
 - [**Material Components for Android**](https://github.com/material-components/material-components-android/releases)
@@ -53,13 +54,12 @@ For more information on the evolution of the app, visit the full [**Changelog**]
 - **Ads Consent Library** to be compliant with european GDPR
 - [**CircleImageView**](https://github.com/hdodenhof/CircleImageView) to display profile images
 - [**uCrop**](https://github.com/Yalantis/uCrop) to crop profile images
-- [**MaterialIntro**](https://github.com/heinrichreimer/material-intro) to show the intro
+- [**AppIntro**](hhttps://github.com/AppIntro/AppIntro) to show the intro
 - [**Android IAB v3**](https://github.com/anjlab/android-inapp-billing-v3) to handle in app purchase
 
 # Contribution
 
-You love Points Buraco? You want new features or bug fixes?  
-Please **contribute** to the  project either by [_creating a Pull Request_](https://github.com/marco97pa/punti-burraco/compare) or [_submitting an issue_](https://github.com/marco97pa/punti-burraco/issues/new) on GitHub.  
+If you want to add a feature, suggest something or open a bug, you can **contribute** to the project either by [_creating a Pull Request_](https://github.com/marco97pa/punti-burraco/compare) or [_submitting an issue_](https://github.com/marco97pa/punti-burraco/issues/new) on GitHub.  
 Read the [**contribution guide**](docs/CONTRIBUTING.md) for more detailed information.
 
 # License

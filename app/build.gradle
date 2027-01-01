@@ -10,8 +10,8 @@ android {
         applicationId "com.marco97pa.puntiburraco"
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 5072
-        versionName "14.0.3"
+        versionCode 5073
+        versionName "14.1.0"
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled true
     }
@@ -27,8 +27,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     buildFeatures {
         buildConfig true
@@ -71,7 +71,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-nearby:19.5.1'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     implementation 'com.github.yalantis:ucrop:2.2.11'
-    implementation 'com.heinrichreimersoftware:material-intro:2.0.0'
+    implementation 'com.github.AppIntro:AppIntro:6.3.1'
     implementation 'com.anjlab.android.iab.v3:library:3.0.0'
     implementation 'com.android.billingclient:billing:9.2.1'
     implementation 'androidx.core:core-splashscreen:1.2.0'
