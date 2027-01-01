@@ -593,6 +593,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == OPEN_SETTINGS) {
+            clearFocusedInput();
             recreate();
             if(resultCode == RESULT_OK){
                 if(data.getBooleanExtra("askAds", false)){
@@ -657,7 +658,14 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 break;
         }
         gameModeViewModel.setMode(mode);
-        getSupportFragmentManager().beginTransaction().replace(R.id.content_frame, fragment, tag).commit();
+
+        // Lose focus from Input field to avoid crashes during fragment transaction
+        clearFocusedInput();
+
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.content_frame, fragment, tag)
+                .commit();
     }
 
     private int modeForTag(String tag) {
@@ -1052,6 +1060,29 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         }
         else {
             log.i("BrightnessService: Not started, already running");
+        }
+    }
+
+    // This method clears the focus from the Input field
+    private void clearFocusedInput() {
+        View focusedView = getCurrentFocus();
+
+        if (focusedView != null) {
+            InputMethodManager imm =
+                    (InputMethodManager) getSystemService(
+                            Context.INPUT_METHOD_SERVICE);
+
+            if (imm != null) {
+                imm.hideSoftInputFromWindow(
+                        focusedView.getWindowToken(), 0);
+            }
+
+            focusedView.clearFocus();
+        }
+
+        View contentFrame = findViewById(R.id.content_frame);
+        if (contentFrame != null) {
+            contentFrame.clearFocus();
         }
     }
 

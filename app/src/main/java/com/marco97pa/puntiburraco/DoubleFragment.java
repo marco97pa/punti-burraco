@@ -183,6 +183,10 @@ public class DoubleFragment extends Fragment implements BottomSheetFragment.Hand
 
 
         mAdView = rootView.findViewById(R.id.adView);
+        if (mAdView != null) {
+            mAdView.setDescendantFocusability(
+                    ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        }
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext());
         Boolean isPro = sharedPref.getBoolean("pro_user", false) ;
         if(!isPro) {
