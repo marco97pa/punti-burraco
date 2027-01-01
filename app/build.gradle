@@ -10,8 +10,8 @@ android {
         applicationId "com.marco97pa.puntiburraco"
         minSdkVersion 24
         targetSdkVersion 37
-        versionCode 5071
-        versionName "14.0.1"
+        versionCode 5072
+        versionName "14.0.3"
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled true
     }
