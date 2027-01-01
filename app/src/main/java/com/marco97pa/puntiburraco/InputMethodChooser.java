@@ -3,6 +3,7 @@ package com.marco97pa.puntiburraco;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import android.content.SharedPreferences;
@@ -14,9 +15,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 
-import com.heinrichreimersoftware.materialintro.app.SlideFragment;
-
-public class InputMethodChooser extends SlideFragment {
+public class InputMethodChooser extends Fragment {
 
     LinearLayout option1, option2, option3, layout_hand;
     RadioButton radioButton1, radioButton2, radioButton3;
@@ -61,6 +60,11 @@ public class InputMethodChooser extends SlideFragment {
         }
 
         View rootView = inflater.inflate(R.layout.input_method_chooser, container,false);
+
+        if(isIntro){
+            //Background previously set via FragmentSlide.Builder().background(...)
+            rootView.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.colorOnSecondary));
+        }
 
         option1 = (LinearLayout) rootView.findViewById(R.id.input_method_1);
         option2 = (LinearLayout) rootView.findViewById(R.id.input_method_2);
